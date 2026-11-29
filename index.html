@@ -73,34 +73,34 @@
     </section>
 
     <!-- หน้านักเรียนเข้าห้อง -->
-    <section id="studentJoinScreen" class="screen">
-        <div class="game-card">
-            <h2>เข้าร่วมเกม</h2>
+    
+<!-- หน้านักเรียนเข้าห้อง -->
+<section id="studentJoinScreen" class="screen">
+    <div class="game-card">
+        <h1>MICRO QUEST</h1>
+        <h2>เข้าร่วมเกม</h2>
 
-            <label for="studentRoomCode">รหัสห้องเกม</label>
-            <input type="text" id="studentRoomCode"
-                   placeholder="กรอกรหัสห้อง" maxlength="6" inputmode="numeric">
+        <!-- เก็บรหัสห้องไว้ให้ระบบ แต่ไม่แสดงให้นักเรียนเห็น -->
+        <input type="hidden" id="studentRoomCode">
 
-            <label for="studentName">ชื่อ - นามสกุล</label>
-            <input type="text" id="studentName"
-                   placeholder="กรอกชื่อของคุณ">
+        <label for="studentName">ชื่อ - นามสกุล</label>
+        <input type="text" id="studentName"
+               placeholder="กรอกชื่อและนามสกุล">
 
-            <label for="studentTeam">เลือกทีม</label>
-            <select id="studentTeam">
-                <option value="">เลือกทีม</option>
-                <option value="1">ทีม 1</option>
-                <option value="2">ทีม 2</option>
-                <option value="3">ทีม 3</option>
-                <option value="4">ทีม 4</option>
-            </select>
+        <label for="studentTeam">เลือกทีม</label>
+        <select id="studentTeam">
+            <option value="">เลือกทีม</option>
+            <option value="1">ทีม 1</option>
+            <option value="2">ทีม 2</option>
+            <option value="3">ทีม 3</option>
+            <option value="4">ทีม 4</option>
+        </select>
 
-            <button class="primary-button" onclick="joinRoom()">
-                เข้าร่วมเกม
-            </button>
-
-            <button class="back-button" onclick="showRoleSelection()">ย้อนกลับ</button>
-        </div>
-    </section>
+        <button class="primary-button" onclick="joinRoom()">
+            เข้าร่วมเกม
+        </button>
+    </div>
+</section>
 
     <!-- หน้ารอนักเรียน -->
     <section id="studentWaitingScreen" class="screen">
