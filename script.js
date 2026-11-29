@@ -1,11 +1,12 @@
 
 // ==========================================
-// MICRO QUEST
-// ผจญภัยโลกไมโครคอนโทรลเลอร์
-// ไฟล์ควบคุมเกม: script.js
+// MICRO QUEST : ผจญภัยโลกไมโครคอนโทรลเลอร์
+// script.js ฉบับปรับปรุงสมบูรณ์
+// คะแนนข้อละ 1 คะแนน / เวลาข้อละ 15 วินาที
+// คะแนนเต็ม 20 คะแนน
 // ==========================================
 
-// ---------- 1. ตั้งค่า Firebase ----------
+// 1. FIREBASE CONFIG
 const firebaseConfig = {
     apiKey: "AIzaSyAIYmJp5yzoR27emoJjPLmzwKy1iTrrRVY",
     authDomain: "micro-quest-84703.firebaseapp.com",
@@ -24,7 +25,7 @@ if (!firebase.apps.length) {
 const auth = firebase.auth();
 const database = firebase.database();
 
-// ---------- 2. ตัวแปรหลักของเกม ----------
+// 2. ตัวแปรหลัก
 let currentRole = "";
 let currentUser = null;
 let roomCode = "";
@@ -46,12 +47,15 @@ let stageCorrect = [0, 0, 0, 0];
 let answered = false;
 let gameStarted = false;
 let soundEnabled = true;
+let speechEnabled = true;
 
 const TOTAL_STAGES = 4;
 const QUESTIONS_PER_STAGE = 5;
 const QUESTION_TIME = 15;
+const POINTS_PER_QUESTION = 1;
+const MAX_SCORE = 20;
 
-// ---------- 3. คลังคำถาม ----------
+// 3. คลังคำถามและบทเรียน
 const stages = [
     {
         name: "ด่านที่ 1 : MICRO WORLD",
@@ -243,7 +247,7 @@ const stages = [
     }
 ];
 
-// ---------- 4. ฟังก์ชันเปลี่ยนหน้าจอ ----------
+// 4. เปลี่ยนหน้าจอ
 function showScreen(screenId) {
     document.querySelectorAll(".screen").forEach(screen => {
         screen.classList.remove("active");
@@ -284,7 +288,7 @@ function showStudentJoin() {
     }
 }
 
-// ---------- 5. เข้าสู่ระบบแบบไม่ระบุตัวตน ----------
+// 5. เข้าสู่ระบบ Firebase
 async function ensureLogin() {
     if (auth.currentUser) {
         currentUser = auth.currentUser;
@@ -293,26 +297,25 @@ async function ensureLogin() {
 
     const result = await auth.signInAnonymously();
     currentUser = result.user;
-
     return currentUser;
 }
 
-// ---------- 6. ครูสร้างห้อง ----------
+// 6. สร้างห้อง
 async function createRoom() {
     const createButton = document.querySelector(
         '#teacherSetupScreen button[onclick="createRoom()"]'
     );
 
     try {
-        await ensureLogin();
-
-        const teacherInput = document.getElementById("teacherName");
-        const teacherName = teacherInput.value.trim() || "ครูผู้ควบคุม";
-
         if (createButton) {
             createButton.disabled = true;
             createButton.textContent = "กำลังสร้างห้อง...";
         }
+
+        await ensureLogin();
+
+        const teacherInput = document.getElementById("teacherName");
+        const teacherName = teacherInput.value.trim() || "ครูผู้ควบคุม";
 
         let newCode = "";
         let roomExists = true;
@@ -336,8 +339,8 @@ async function createRoom() {
         gameStarted = false;
 
         await database.ref("rooms/" + roomCode).set({
-            roomCode: roomCode,
-            teacherName: teacherName,
+            roomCode,
+            teacherName,
             teacherId: currentUser.uid,
             status: "waiting",
             createdAt: firebase.database.ServerValue.TIMESTAMP,
@@ -370,10 +373,9 @@ async function createRoom() {
     }
 }
 
-// ---------- 7. สร้าง QR Code ----------
+// 7. สร้าง QR Code ใช้ URL เว็บไซต์จริง
 function createQRCode() {
     const qrElement = document.getElementById("qrCode");
-
     if (!qrElement) return;
 
     qrElement.innerHTML = "";
@@ -383,20 +385,19 @@ function createQRCode() {
         return;
     }
 
-    const joinURL = new URL(window.location.href);
-
-    joinURL.search = "";
-    joinURL.searchParams.set("room", roomCode);
+    const joinURL =
+        "https://9900taaa-droid.github.io/micro-quest/?room=" +
+        encodeURIComponent(roomCode);
 
     new QRCode(qrElement, {
-        text: joinURL.toString(),
+        text: joinURL,
         width: 180,
         height: 180,
         correctLevel: QRCode.CorrectLevel.L
     });
 }
 
-// ---------- 8. ครูติดตามรายชื่อนักเรียน ----------
+// 8. ติดตามนักเรียน
 function listenToStudents() {
     if (!roomCode) return;
 
@@ -408,7 +409,6 @@ function listenToStudents() {
 
     studentsListener = snapshot => {
         const listElement = document.getElementById("teacherStudentList");
-
         if (!listElement) return;
 
         const students = snapshot.val() || {};
@@ -421,7 +421,7 @@ function listenToStudents() {
                 <div class="student-item">
                     <strong>${index + 1}. ${escapeHTML(student.name || "ไม่ระบุชื่อ")}</strong>
                     <span>ทีม ${escapeHTML(student.team || "-")}</span>
-                    <span>คะแนน ${Number(student.score || 0)}</span>
+                    <span>คะแนน ${Number(student.score || 0)}/20</span>
                     <span>${student.finished ? "เสร็จสิ้น" : "กำลังเล่น"}</span>
                 </div>
             `).join("");
@@ -438,7 +438,7 @@ function listenToStudents() {
     studentRef.on("value", studentsListener);
 }
 
-// ---------- 9. นักเรียนเข้าร่วมห้อง ----------
+// 9. นักเรียนเข้าร่วมห้อง
 async function joinRoom() {
     try {
         await ensureLogin();
@@ -510,7 +510,7 @@ async function joinRoom() {
     }
 }
 
-// ---------- 10. รอครูเริ่มเกม ----------
+// 10. รอครูเริ่มเกม
 function listenForGameStart() {
     if (!roomCode) return;
 
@@ -525,7 +525,6 @@ function listenForGameStart() {
 
         if (status === "started" && !gameStarted) {
             gameStarted = true;
-
             resetGame();
             loadLesson();
             showScreen("learningScreen");
@@ -533,7 +532,6 @@ function listenForGameStart() {
 
         if (status === "finished") {
             const waitingStatus = document.getElementById("studentWaitingStatus");
-
             if (waitingStatus) {
                 waitingStatus.textContent = "ครูผู้ควบคุมจบกิจกรรมแล้ว";
             }
@@ -543,7 +541,7 @@ function listenForGameStart() {
     statusRef.on("value", roomListener);
 }
 
-// ---------- 11. ครูเริ่มเกม ----------
+// 11. ครูเริ่มเกม
 async function startMultiplayerGame() {
     try {
         if (!roomCode) {
@@ -587,10 +585,9 @@ async function startMultiplayerGame() {
     }
 }
 
-// ---------- 12. บทเรียน ----------
+// 12. บทเรียน
 function loadLesson() {
     const lessonElement = document.getElementById("lessonContent");
-
     if (!lessonElement) return;
 
     lessonElement.innerHTML = stages.map(stage => `
@@ -601,32 +598,49 @@ function loadLesson() {
     `).join("");
 }
 
-function playLessonAudio() {
-    const audio = document.getElementById("lessonAudio");
-
-    if (!audio) {
-        alert("ไม่พบไฟล์เสียงบทเรียน");
+// เล่นเสียงบทเรียนจากไฟล์ MP3 เดิม
+async function playLessonAudio() {
+    if (!soundEnabled) {
+        alert("กรุณาเปิดเสียงก่อน");
         return;
     }
 
-    audio.play().catch(() => {
+    const audio = document.getElementById("lessonAudio");
+
+    if (!audio) {
+        alert("ไม่พบเครื่องเล่นเสียงบทเรียน");
+        return;
+    }
+
+    try {
+        audio.pause();
+        audio.currentTime = 0;
+        audio.volume = 1;
+        await audio.play();
+
+    } catch (error) {
+        console.error("ไม่สามารถเล่นเสียงบทเรียนได้:", error);
         alert("ไม่สามารถเล่นเสียงได้ กรุณาตรวจสอบไฟล์ audio/lesson1.mp3");
-    });
+    }
 }
 
+// หยุดเสียงบทเรียน
 function stopLessonAudio() {
     const audio = document.getElementById("lessonAudio");
 
-    if (!audio) return;
+    if (audio) {
+        audio.pause();
+        audio.currentTime = 0;
+    }
 
-    audio.pause();
-    audio.currentTime = 0;
+    if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+    }
 }
 
-// ---------- 13. เลือกด่าน ----------
+// 13. เลือกด่าน
 function showStages() {
     const stageList = document.getElementById("stageList");
-
     if (!stageList) return;
 
     stageList.innerHTML = stages.map((stage, index) => `
@@ -641,21 +655,25 @@ function showStages() {
     showScreen("stageScreen");
 }
 
-// ---------- 14. เริ่มด่าน ----------
+// 14. เริ่มด่าน
 function startStage(stageIndex) {
     if (stageIndex < 0 || stageIndex >= TOTAL_STAGES) return;
 
     currentStage = stageIndex;
     currentQuestion = 0;
 
+    // เริ่มคะแนนของด่านนี้ใหม่
     stageScores[currentStage] = 0;
     stageCorrect[currentStage] = 0;
+
+    // คำนวณคะแนนรวมจากทุกด่าน ป้องกันคะแนนซ้ำ
+    totalScore = stageScores.reduce((sum, score) => sum + score, 0);
 
     showScreen("quizScreen");
     showQuestion();
 }
 
-// ---------- 15. แสดงคำถาม ----------
+// 15. แสดงคำถาม
 function showQuestion() {
     clearInterval(timerInterval);
 
@@ -693,13 +711,12 @@ function showQuestion() {
     startTimer();
 }
 
-// ---------- 16. ระบบจับเวลา ----------
+// 16. จับเวลา 15 วินาที
 function startTimer() {
     clearInterval(timerInterval);
 
     timerInterval = setInterval(() => {
         timeLeft--;
-
         updateTimerDisplay();
 
         if (timeLeft <= 0) {
@@ -726,7 +743,7 @@ function updateTimerDisplay() {
     }
 }
 
-// ---------- 17. ตรวจคำตอบ ----------
+// 17. ตรวจคำตอบและคิดคะแนน
 function checkAnswer(selectedIndex) {
     if (answered) return;
 
@@ -747,24 +764,28 @@ function checkAnswer(selectedIndex) {
         }
     });
 
-    let earnedPoints = 0;
-
     if (selectedIndex === question.correct) {
-        earnedPoints = Math.max(1, timeLeft);
-
-        totalScore += earnedPoints;
-        stageScores[currentStage] += earnedPoints;
+        // ตอบถูกได้ 1 คะแนน
+        totalScore += POINTS_PER_QUESTION;
+        stageScores[currentStage] += POINTS_PER_QUESTION;
         stageCorrect[currentStage]++;
+
+        // ป้องกันคะแนนเกินจากจำนวนข้อ
+        totalScore = Math.min(totalScore, MAX_SCORE);
+        stageScores[currentStage] = Math.min(
+            stageScores[currentStage],
+            QUESTIONS_PER_STAGE
+        );
 
         feedback.innerHTML = `
             <div class="feedback-correct">
                 <h3>ถูกต้อง! เก่งมาก</h3>
-                <p>ได้รับ ${earnedPoints} คะแนน</p>
+                <p>ได้รับ 1 คะแนน</p>
                 <p>${question.explain}</p>
             </div>
         `;
 
-        playTone(660, 0.15);
+        playTone("correct");
 
     } else {
         feedback.innerHTML = `
@@ -775,7 +796,7 @@ function checkAnswer(selectedIndex) {
             </div>
         `;
 
-        playTone(220, 0.2);
+        playTone("wrong");
     }
 
     document.getElementById("score").textContent = totalScore;
@@ -783,7 +804,6 @@ function checkAnswer(selectedIndex) {
     saveStudentProgress();
 
     const nextButton = document.createElement("button");
-
     nextButton.className = "primary-button";
 
     nextButton.textContent =
@@ -792,11 +812,10 @@ function checkAnswer(selectedIndex) {
             : "ข้อต่อไป";
 
     nextButton.onclick = nextQuestion;
-
     feedback.appendChild(nextButton);
 }
 
-// ---------- 18. ไปข้อถัดไป ----------
+// 18. ไปข้อถัดไป
 function nextQuestion() {
     currentQuestion++;
 
@@ -807,7 +826,7 @@ function nextQuestion() {
     }
 }
 
-// ---------- 19. สรุปผลแต่ละด่าน ----------
+// 19. สรุปผลแต่ละด่าน
 function showStageResult() {
     clearInterval(timerInterval);
 
@@ -817,7 +836,7 @@ function showStageResult() {
     document.getElementById("stageResult").innerHTML = `
         <h3>${stages[currentStage].name}</h3>
         <p>ตอบถูก ${correct} จาก ${QUESTIONS_PER_STAGE} ข้อ</p>
-        <h2>ได้รับ ${score} คะแนน</h2>
+        <h2>ได้รับ ${score} คะแนน จาก 5 คะแนน</h2>
         <p>${correct >= 4 ? "ยอดเยี่ยม! คุณผ่านภารกิจได้อย่างดี" :
             correct >= 2 ? "ทำได้ดี! ลองทบทวนอีกนิดนะ" :
             "ลองทบทวนบทเรียน แล้วพัฒนาคะแนนในด่านต่อไป"}</p>
@@ -830,7 +849,7 @@ function showStageResult() {
     saveStudentProgress();
 }
 
-// ---------- 20. ไปด่านถัดไป ----------
+// 20. ไปด่านถัดไป
 function continueAfterStage() {
     if (currentStage < TOTAL_STAGES - 1) {
         startStage(currentStage + 1);
@@ -839,24 +858,29 @@ function continueAfterStage() {
     }
 }
 
-// ---------- 21. สรุปคะแนนทั้งหมด ----------
+// 21. สรุปคะแนนรวม
 function showFinalResult() {
     clearInterval(timerInterval);
 
+    // คำนวณคะแนนรวมจากคะแนนแต่ละด่าน
+    totalScore = stageScores.reduce((sum, score) => sum + score, 0);
+    totalScore = Math.min(totalScore, MAX_SCORE);
+
     document.getElementById("finalScore").textContent =
-        `${totalScore} คะแนน`;
+        `${totalScore} / ${MAX_SCORE} คะแนน`;
 
     document.getElementById("resultMessage").textContent =
-        totalScore >= 240 ? "ยอดเยี่ยม! คุณเป็นนักผจญภัยไมโครคอนโทรลเลอร์ตัวจริง" :
-        totalScore >= 160 ? "ทำได้ดีมาก! คุณมีความเข้าใจพื้นฐานแล้ว" :
-        totalScore >= 80 ? "ผ่านภารกิจแล้ว อย่าลืมทบทวนบทเรียนเพิ่มเติม" :
+        totalScore >= 16 ? "ยอดเยี่ยม! คุณเป็นนักผจญภัยไมโครคอนโทรลเลอร์ตัวจริง" :
+        totalScore >= 11 ? "ทำได้ดีมาก! คุณมีความเข้าใจพื้นฐานแล้ว" :
+        totalScore >= 6 ? "ผ่านภารกิจแล้ว อย่าลืมทบทวนบทเรียนเพิ่มเติม" :
         "ขอบคุณที่ร่วมผจญภัย ลองฝึกฝนและกลับมาใหม่อีกครั้ง";
 
     document.getElementById("stageScores").innerHTML =
         stages.map((stage, index) => `
             <div class="stage-score-item">
                 <strong>${stage.name}</strong>
-                <p>คะแนน ${stageScores[index]} | ตอบถูก ${stageCorrect[index]}/${QUESTIONS_PER_STAGE} ข้อ</p>
+                <p>คะแนน ${stageScores[index]} / 5 |
+                ตอบถูก ${stageCorrect[index]}/${QUESTIONS_PER_STAGE} ข้อ</p>
             </div>
         `).join("");
 
@@ -872,25 +896,26 @@ function showFinalResult() {
     }
 }
 
-// ---------- 22. บันทึกคะแนนนักเรียน ----------
+// 22. บันทึกคะแนน
 function saveStudentProgress(finished = false) {
     if (currentRole !== "student" || !roomCode || !currentUser) return;
 
     database.ref(`rooms/${roomCode}/students/${currentUser.uid}`).update({
         score: totalScore,
-        stageScores: stageScores,
-        stageCorrect: stageCorrect,
-        currentStage: currentStage,
-        currentQuestion: currentQuestion,
-        finished: finished
+        stageScores,
+        stageCorrect,
+        currentStage,
+        currentQuestion,
+        finished
     }).catch(error => {
         console.error("ไม่สามารถบันทึกคะแนนได้:", error);
     });
 }
 
-// ---------- 23. รีเซ็ตเกม ----------
+// 23. รีเซ็ตเกม
 function resetGame() {
     clearInterval(timerInterval);
+    stopLessonAudio();
 
     totalScore = 0;
     currentStage = 0;
@@ -903,7 +928,7 @@ function resetGame() {
     answered = false;
 }
 
-// ---------- 24. เล่นอีกครั้ง ----------
+// 24. เล่นอีกครั้ง
 function restartGame() {
     resetGame();
 
@@ -922,8 +947,10 @@ function restartGame() {
     showScreen("learningScreen");
 }
 
-// ---------- 25. เสียงประกอบ ----------
-function playTone(frequency, duration) {
+// 25. เสียงเอฟเฟกต์ตอบถูกและตอบผิด
+let audioContext = null;
+
+function playTone(type) {
     if (!soundEnabled) return;
 
     try {
@@ -932,47 +959,67 @@ function playTone(frequency, duration) {
 
         if (!AudioContextClass) return;
 
-        const audioContext = new AudioContextClass();
-        const oscillator = audioContext.createOscillator();
-        const gain = audioContext.createGain();
+        if (!audioContext) {
+            audioContext = new AudioContextClass();
+        }
 
-        oscillator.frequency.value = frequency;
-        oscillator.type = "sine";
+        if (audioContext.state === "suspended") {
+            audioContext.resume();
+        }
 
-        gain.gain.setValueAtTime(0.12, audioContext.currentTime);
+        const notes = type === "correct"
+            ? [523.25, 659.25, 783.99]
+            : [220, 196];
 
-        gain.gain.exponentialRampToValueAtTime(
-            0.001,
-            audioContext.currentTime + duration
-        );
+        let startTime = audioContext.currentTime;
 
-        oscillator.connect(gain);
-        gain.connect(audioContext.destination);
+        notes.forEach((frequency, index) => {
+            const oscillator = audioContext.createOscillator();
+            const gain = audioContext.createGain();
 
-        oscillator.start();
-        oscillator.stop(audioContext.currentTime + duration);
+            oscillator.type = "sine";
+            oscillator.frequency.value = frequency;
 
-        oscillator.onended = () => audioContext.close();
+            gain.gain.setValueAtTime(0.0001, startTime);
+            gain.gain.linearRampToValueAtTime(0.12, startTime + 0.03);
+            gain.gain.exponentialRampToValueAtTime(
+                0.001,
+                startTime + 0.22
+            );
+
+            oscillator.connect(gain);
+            gain.connect(audioContext.destination);
+
+            oscillator.start(startTime);
+            oscillator.stop(startTime + 0.23);
+
+            startTime += type === "correct" ? 0.13 : 0.2;
+        });
 
     } catch (error) {
         console.warn("ไม่สามารถเล่นเสียงประกอบได้", error);
     }
 }
 
+// 26. เปิด-ปิดเสียง
 function toggleSound() {
     soundEnabled = !soundEnabled;
+
+    if (!soundEnabled) {
+        stopLessonAudio();
+    }
 
     alert(soundEnabled ? "เปิดเสียงแล้ว" : "ปิดเสียงแล้ว");
 }
 
-// ---------- 26. กลับหน้าหลัก ----------
+// 27. กลับหน้าหลัก
 function backToHome() {
     clearInterval(timerInterval);
     stopLessonAudio();
     showHome();
 }
 
-// ---------- 27. ป้องกันข้อความ HTML ----------
+// 28. ป้องกัน HTML แปลกปลอม
 function escapeHTML(value) {
     return String(value).replace(/[&<>"']/g, character => ({
         "&": "&amp;",
@@ -983,13 +1030,12 @@ function escapeHTML(value) {
     })[character]);
 }
 
-// ---------- 28. เตรียมเกมเมื่อเปิดหน้าเว็บ ----------
+// 29. เตรียมเกมเมื่อเปิดเว็บไซต์
 window.addEventListener("load", () => {
     const roomFromURL =
         new URLSearchParams(window.location.search).get("room");
 
     if (roomFromURL) {
-        // นักเรียนสแกน QR Code เข้าหน้ากรอกข้อมูลโดยตรง
         const roomInput = document.getElementById("studentRoomCode");
 
         if (roomInput) {
@@ -1001,11 +1047,9 @@ window.addEventListener("load", () => {
         showStudentJoin();
 
     } else {
-        // ครูเปิดเว็บไซต์ตามปกติ
         showHome();
     }
 
-    // ตรวจสอบการเชื่อมต่อ Firebase
     database.ref(".info/connected").on("value", snapshot => {
         if (snapshot.val() === true) {
             console.log("เชื่อมต่อ Firebase สำเร็จ");
@@ -1015,4 +1059,7 @@ window.addEventListener("load", () => {
     });
 
     console.log("MICRO QUEST พร้อมใช้งาน");
+    console.log("คะแนนเต็ม:", MAX_SCORE);
+    console.log("เวลาต่อข้อ:", QUESTION_TIME, "วินาที");
 });
+
