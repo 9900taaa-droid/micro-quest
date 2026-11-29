@@ -645,24 +645,27 @@ function calculateTeamResults(students) {
 
         const team = teamResults[teamName];
 
+        // นับสมาชิกทุกคนในทีม
         team.members++;
 
         team.players.push(student);
 
-        // คิดค่าเฉลี่ยเฉพาะสมาชิกที่เล่นจบแล้ว
+        // รวมคะแนนของสมาชิกทุกคน
+        // คนที่ยังเล่นไม่จบจะมีคะแนนตามที่ทำได้ ณ ขณะนั้น
+        team.totalScore += Number(student.score || 0);
+
         if (student.finished === true) {
-
             team.finishedMembers++;
-
-            team.totalScore += Number(student.score || 0);
         }
     });
 
     Object.values(teamResults).forEach(team => {
 
+        // คะแนนเฉลี่ยหารด้วยจำนวนสมาชิกทั้งหมด
+        // เพื่อให้ทีมที่มีสมาชิกต่างกันเปรียบเทียบกันได้
         team.averageScore =
-            team.finishedMembers > 0
-                ? team.totalScore / team.finishedMembers
+            team.members > 0
+                ? team.totalScore / team.members
                 : 0;
     });
 
@@ -705,6 +708,12 @@ function renderTeacherScoreboard(students) {
         const average =
             team.averageScore.toFixed(2);
 
+        const progress =
+            Math.min(
+                (team.averageScore / MAX_SCORE) * 100,
+                100
+            );
+
         return `
             <div class="team-score-card">
 
@@ -727,6 +736,11 @@ function renderTeacherScoreboard(students) {
 
                     |
 
+                    สมาชิก:
+                    ${team.members} คน
+
+                    |
+
                     เล่นจบ:
                     ${team.finishedMembers}/${team.members} คน
 
@@ -736,8 +750,22 @@ function renderTeacherScoreboard(students) {
 
                     <div
                         class="team-score-progress"
-                        style="width:${Math.min(team.averageScore / MAX_SCORE * 100, 100)}%"
+                        style="width:${progress}%"
                     ></div>
+
+                </div>
+
+                <div class="team-member-list">
+
+                    ${team.players.map(student => `
+                        <div class="team-member-row">
+                            ${escapeHTML(student.name || "ไม่ระบุชื่อ")}
+                            <span>
+                                ${Number(student.score || 0)}/20
+                                ${student.finished ? "✓" : "กำลังเล่น"}
+                            </span>
+                        </div>
+                    `).join("")}
 
                 </div>
 
@@ -777,6 +805,11 @@ function renderTeacherScoreboard(students) {
         <div class="team-scoreboard">
 
             <h3>🏆 กระดานคะแนนทีม</h3>
+
+            <p>
+                คะแนนเฉลี่ยคำนวณจากคะแนนรวมของสมาชิก
+                หารด้วยจำนวนสมาชิกทั้งหมดในทีม
+            </p>
 
             ${teamHTML}
 
@@ -1057,7 +1090,40 @@ async function startMultiplayerGame() {
 }
 
 
-// 14. บทเรียน
+// 14. เสียงต้อนรับอัตโนมัติ
+
+function speakWelcome() {
+
+    if (!speechEnabled || !soundEnabled) return;
+
+    if (!("speechSynthesis" in window)) {
+
+        console.log("เบราว์เซอร์นี้ไม่รองรับเสียงพูด");
+
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const welcomeText =
+        "สวัสดีค่ะ ยินดีต้อนรับเข้าสู่ ไมโครเควสต์ " +
+        "ผจญภัยโลกไมโครคอนโทรลเลอร์ " +
+        "ขอให้นักเรียนทุกคนตั้งใจเรียนรู้ " +
+        "และสนุกกับการทำภารกิจทั้งสี่ด่านนะคะ";
+
+    const speech =
+        new SpeechSynthesisUtterance(welcomeText);
+
+    speech.lang = "th-TH";
+    speech.rate = 0.9;
+    speech.pitch = 1;
+    speech.volume = 1;
+
+    window.speechSynthesis.speak(speech);
+}
+
+
+// 15. บทเรียน
 
 function loadLesson() {
 
@@ -1077,10 +1143,13 @@ function loadLesson() {
         </div>
 
     `).join("");
+
+    // พูดต้อนรับเมื่อเข้าสู่หน้าบทเรียน
+    speakWelcome();
 }
 
 
-// 15. เล่นเสียงบทเรียนจาก MP3
+// 16. เล่นเสียงบทเรียนจาก MP3
 
 async function playLessonAudio() {
 
@@ -1125,7 +1194,7 @@ async function playLessonAudio() {
 }
 
 
-// 16. หยุดเสียงบทเรียน
+// 17. หยุดเสียงทั้งหมด
 
 function stopLessonAudio() {
 
@@ -1146,7 +1215,7 @@ function stopLessonAudio() {
 }
 
 
-// 17. แสดงด่านแบบ Mission Cards
+// 18. แสดงด่านแบบ Mission Cards
 
 function showStages() {
 
@@ -1200,7 +1269,7 @@ function showStages() {
 }
 
 
-// 18. เริ่มด่าน
+// 19. เริ่มด่าน
 
 function startStage(stageIndex) {
 
@@ -1228,7 +1297,7 @@ function startStage(stageIndex) {
 }
 
 
-// 19. แสดงคำถาม
+// 20. แสดงคำถาม
 
 function showQuestion() {
 
@@ -1312,7 +1381,7 @@ function showQuestion() {
 }
 
 
-// 20. จับเวลา 15 วินาที
+// 21. จับเวลา 15 วินาที
 
 function startTimer() {
 
@@ -1337,7 +1406,7 @@ function startTimer() {
 }
 
 
-// 21. แสดงเวลาและแถบเวลา
+// 22. แสดงเวลาและแถบเวลา
 
 function updateTimerDisplay() {
 
@@ -1385,7 +1454,7 @@ function updateTimerDisplay() {
 }
 
 
-// 22. ตรวจคำตอบและคิดคะแนน
+// 23. ตรวจคำตอบและคิดคะแนน
 
 function checkAnswer(selectedIndex) {
 
@@ -1516,7 +1585,7 @@ function checkAnswer(selectedIndex) {
 }
 
 
-// 23. ไปข้อถัดไป
+// 24. ไปข้อถัดไป
 
 function nextQuestion() {
 
@@ -1533,7 +1602,7 @@ function nextQuestion() {
 }
 
 
-// 24. สรุปผลแต่ละด่าน
+// 25. สรุปผลแต่ละด่าน
 
 function showStageResult() {
 
@@ -1610,7 +1679,7 @@ function showStageResult() {
 }
 
 
-// 25. ไปด่านถัดไป
+// 26. ไปด่านถัดไป
 
 function continueAfterStage() {
 
@@ -1625,7 +1694,7 @@ function continueAfterStage() {
 }
 
 
-// 26. สรุปคะแนนรวม
+// 27. สรุปคะแนนรวม
 
 function showFinalResult() {
 
@@ -1716,7 +1785,7 @@ function showFinalResult() {
 }
 
 
-// 27. บันทึกคะแนนนักเรียน
+// 28. บันทึกคะแนนนักเรียน
 
 function saveStudentProgress(finished = false) {
 
@@ -1754,7 +1823,7 @@ function saveStudentProgress(finished = false) {
 }
 
 
-// 28. รีเซ็ตเกม
+// 29. รีเซ็ตเกม
 
 function resetGame() {
 
@@ -1778,7 +1847,7 @@ function resetGame() {
 }
 
 
-// 29. เล่นอีกครั้ง
+// 30. เล่นอีกครั้ง
 
 function restartGame() {
 
@@ -1814,7 +1883,7 @@ function restartGame() {
 }
 
 
-// 30. เสียงเอฟเฟกต์ตอบถูกและตอบผิด
+// 31. เสียงเอฟเฟกต์ตอบถูกและตอบผิด
 
 let audioContext = null;
 
@@ -1901,7 +1970,7 @@ function playTone(type) {
 }
 
 
-// 31. เปิด-ปิดเสียง
+// 32. เปิด-ปิดเสียง
 
 function toggleSound() {
 
@@ -1920,7 +1989,7 @@ function toggleSound() {
 }
 
 
-// 32. กลับหน้าหลัก
+// 33. กลับหน้าหลัก
 
 function backToHome() {
 
@@ -1932,7 +2001,7 @@ function backToHome() {
 }
 
 
-// 33. ป้องกัน HTML แปลกปลอม
+// 34. ป้องกัน HTML แปลกปลอม
 
 function escapeHTML(value) {
 
@@ -1948,7 +2017,7 @@ function escapeHTML(value) {
 }
 
 
-// 34. เตรียมเกมเมื่อเปิดเว็บไซต์
+// 35. เตรียมเกมเมื่อเปิดเว็บไซต์
 
 window.addEventListener("load", () => {
 
