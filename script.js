@@ -7,7 +7,7 @@
 
 // ---------- 1. ตั้งค่า Firebase ----------
 const firebaseConfig = {
-    apiKey: "AIzaSyAIYmJp5yzoR27emoJjPLmzwKy1iTrrRV",
+    apiKey: "AIzaSyAIYmJp5yzoR27emoJjPLmzwKy1iTrrRVY",
     authDomain: "micro-quest-84703.firebaseapp.com",
     databaseURL: "https://micro-quest-84703-default-rtdb.firebaseio.com",
     projectId: "micro-quest-84703",
