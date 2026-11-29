@@ -1,8 +1,25 @@
 
 /* =========================================
-   MICRO QUEST : BLUE THEME
+   MICRO QUEST : MODERN TECH THEME
    ผจญภัยโลกไมโครคอนโทรลเลอร์
+   NAVY • BLUE • PURPLE
    ========================================= */
+
+:root {
+    --navy: #071126;
+    --navy-light: #101f3d;
+    --card: rgba(15, 29, 57, 0.96);
+    --card-light: rgba(25, 44, 79, 0.85);
+    --blue: #38bdf8;
+    --blue-deep: #1677e8;
+    --purple: #8b5cf6;
+    --purple-light: #a78bfa;
+    --white: #f8fbff;
+    --muted: #b7c8e5;
+    --border: rgba(96, 165, 250, 0.28);
+    --success: #22c55e;
+    --danger: #ef4444;
+}
 
 * {
     box-sizing: border-box;
@@ -16,15 +33,35 @@ body {
     margin: 0;
     min-height: 100vh;
     font-family: "Segoe UI", Tahoma, sans-serif;
-    color: #ffffff;
-    background: linear-gradient(135deg, #071b49, #123c82, #2563a8);
+    color: var(--white);
+    background:
+        radial-gradient(ellipse at 15% 15%, rgba(22, 119, 232, 0.20), transparent 38%),
+        radial-gradient(ellipse at 85% 85%, rgba(139, 92, 246, 0.18), transparent 40%),
+        linear-gradient(135deg, #050c1c, #0b1732 48%, #111b3b);
     background-attachment: fixed;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.12;
+    background-image:
+        linear-gradient(rgba(96, 165, 250, 0.13) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(96, 165, 250, 0.13) 1px, transparent 1px);
+    background-size: 42px 42px;
 }
 
 button,
 input,
 select {
     font-family: inherit;
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
 }
 
 /* =========================================
@@ -46,35 +83,65 @@ select {
 
 .game-card,
 .content-card {
+    position: relative;
     width: 100%;
     max-width: 850px;
     margin: auto;
-    padding: 35px;
-    color: #ffffff;
+    padding: 36px;
+    color: var(--white);
     text-align: center;
-    background: rgba(8, 25, 65, 0.94);
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: var(--card);
+    border: 1px solid var(--border);
     border-radius: 24px;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.38),
+        0 0 30px rgba(56, 189, 248, 0.06);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.game-card::before,
+.content-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12%;
+    width: 76%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--blue),
+        var(--purple),
+        transparent
+    );
+    opacity: 0.9;
 }
 
 .game-card h1 {
     margin: 0 0 12px;
-    color: #60c5ff;
-    font-size: clamp(30px, 5vw, 48px);
+    color: var(--blue);
+    font-size: clamp(32px, 5vw, 52px);
     font-weight: 900;
     letter-spacing: 2px;
+    text-shadow: 0 0 22px rgba(56, 189, 248, 0.28);
 }
 
 .game-card h2,
 .content-card h2 {
     margin-top: 12px;
-    color: #93d5ff;
+    color: #c4b5fd;
+    font-weight: 800;
 }
 
 .game-card p,
 .content-card p {
+    color: var(--muted);
     line-height: 1.8;
+}
+
+.content-card h3 {
+    color: var(--blue);
 }
 
 /* =========================================
@@ -87,39 +154,54 @@ select {
     display: inline-block;
     margin: 8px 5px;
     padding: 13px 24px;
-    border: none;
+    border: 1px solid transparent;
     border-radius: 12px;
     color: #ffffff;
     font-size: 16px;
-    font-weight: bold;
+    font-weight: 700;
     cursor: pointer;
-    transition: 0.2s ease;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease;
 }
 
 .primary-button {
-    background: linear-gradient(135deg, #0879e8, #32b5ff);
-    box-shadow: 0 5px 15px rgba(0, 132, 255, 0.25);
+    background: linear-gradient(135deg, #0879e8, #2563eb 55%, #7155df);
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.28);
 }
 
 .secondary-button {
-    background: linear-gradient(135deg, #1556b5, #347fe0);
+    background: linear-gradient(135deg, #263f75, #5143a4);
+    border-color: rgba(167, 139, 250, 0.35);
 }
 
 .back-button {
-    background: #526783;
+    background: #273752;
+    border-color: rgba(148, 163, 184, 0.3);
 }
 
 .primary-button:hover,
 .secondary-button:hover,
 .back-button:hover {
-    transform: translateY(-2px);
-    opacity: 0.9;
+    transform: translateY(-3px);
+    box-shadow: 0 9px 24px rgba(56, 189, 248, 0.20);
+}
+
+.primary-button:focus-visible,
+.secondary-button:focus-visible,
+.back-button:focus-visible,
+.answer-button:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 3px;
 }
 
 button:disabled {
     opacity: 0.5;
     cursor: not-allowed;
     transform: none;
+    box-shadow: none;
 }
 
 /* =========================================
@@ -132,26 +214,38 @@ select {
     width: 100%;
     max-width: 500px;
     margin: 10px auto 18px;
-    padding: 13px 15px;
+    padding: 14px 15px;
     color: #172554;
-    background: #ffffff;
-    border: 2px solid #60a5fa;
-    border-radius: 10px;
+    background: #f8fbff;
+    border: 2px solid #647fbd;
+    border-radius: 11px;
     font-size: 16px;
     outline: none;
+    transition: 0.2s ease;
 }
 
 input:focus,
 select:focus {
-    border-color: #38bdf8;
-    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    border-color: var(--blue);
+    box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.17);
+}
+
+input::placeholder {
+    color: #718096;
+}
+
+input[readonly] {
+    background: #e5edfa;
+    color: #334155;
 }
 
 label {
     display: block;
-    margin-top: 12px;
+    max-width: 500px;
+    margin: 12px auto 6px;
     color: #dbeafe;
     text-align: left;
+    font-weight: 600;
 }
 
 /* =========================================
@@ -161,13 +255,15 @@ label {
 .qr-container {
     max-width: 420px;
     margin: 25px auto;
-    padding: 24px;
-    color: #202044;
+    padding: 25px;
+    color: #172554;
     text-align: center;
     background: #ffffff;
-    border: 3px solid #60a5fa;
+    border: 2px solid var(--blue);
     border-radius: 20px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+    box-shadow:
+        0 10px 35px rgba(0, 0, 0, 0.24),
+        0 0 22px rgba(56, 189, 248, 0.12);
 }
 
 .qr-container h3 {
@@ -191,24 +287,25 @@ label {
     height: auto;
     padding: 10px;
     background: #ffffff;
-    border: 1px solid #dddddd;
+    border: 1px solid #dbe3ef;
     border-radius: 10px;
 }
 
 .qr-container p {
-    color: #33334d;
+    color: #334155;
     font-size: 15px;
     line-height: 1.6;
 }
 
 #roomCodeDisplay {
     margin: 20px auto;
-    color: #ffffff;
+    color: var(--blue);
     text-align: center;
-    font-size: 26px;
-    font-weight: bold;
+    font-size: 27px;
+    font-weight: 900;
     letter-spacing: 5px;
     overflow-wrap: anywhere;
+    text-shadow: 0 0 16px rgba(56, 189, 248, 0.22);
 }
 
 /* =========================================
@@ -218,23 +315,23 @@ label {
 #roomStatus,
 #studentWaitingStatus {
     margin-top: 15px;
-    padding: 14px;
+    padding: 15px;
     color: #dbeafe;
-    background: rgba(37, 99, 235, 0.25);
-    border: 1px solid rgba(147, 197, 253, 0.35);
-    border-radius: 10px;
-    font-weight: bold;
-    line-height: 1.6;
+    background: rgba(37, 99, 235, 0.16);
+    border: 1px solid rgba(96, 165, 250, 0.32);
+    border-radius: 12px;
+    font-weight: 700;
+    line-height: 1.7;
 }
 
 #teacherStudentList {
     margin: 15px 0;
     padding: 15px;
     min-height: 50px;
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 12px;
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 13px;
     text-align: left;
 }
 
@@ -243,23 +340,46 @@ label {
 }
 
 .student-item {
-    margin: 8px 0;
-    padding: 12px;
-    background: rgba(59, 130, 246, 0.2);
-    border: 1px solid rgba(147, 197, 253, 0.2);
-    border-radius: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 14px;
+    margin: 9px 0;
+    padding: 13px;
+    background: rgba(59, 130, 246, 0.13);
+    border: 1px solid rgba(96, 165, 250, 0.2);
+    border-radius: 11px;
+}
+
+.student-item strong {
+    color: #ffffff;
+}
+
+.student-item span {
+    color: #bfdbfe;
+    font-size: 14px;
 }
 
 /* =========================================
    LESSON
    ========================================= */
 
+#lessonContent {
+    text-align: left;
+}
+
 .lesson-section {
     margin: 18px 0;
-    padding: 20px;
+    padding: 22px;
     color: #eaf4ff;
-    background: rgba(30, 64, 125, 0.55);
-    border: 1px solid rgba(147, 197, 253, 0.25);
+    background: linear-gradient(
+        135deg,
+        rgba(30, 64, 125, 0.45),
+        rgba(65, 49, 125, 0.25)
+    );
+    border: 1px solid rgba(96, 165, 250, 0.22);
+    border-left: 4px solid var(--blue);
     border-radius: 15px;
     text-align: left;
 }
@@ -267,11 +387,17 @@ label {
 .lesson-section h3 {
     margin-top: 0;
     color: #7dd3fc;
+    font-size: 19px;
 }
 
 .lesson-section p,
 .lesson-section li {
-    line-height: 1.8;
+    color: #dbeafe;
+    line-height: 1.85;
+}
+
+.lesson-section ul {
+    padding-left: 24px;
 }
 
 .audio-controls {
@@ -279,36 +405,63 @@ label {
     flex-wrap: wrap;
     justify-content: center;
     gap: 10px;
-    margin: 20px 0;
+    margin: 22px 0;
+}
+
+audio {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    margin: 15px auto;
+    border-radius: 12px;
 }
 
 /* =========================================
    STAGE SELECTION
    ========================================= */
 
+#stageList {
+    width: 100%;
+    margin-top: 20px;
+}
+
 .stage-button {
     display: block;
     width: 100%;
-    margin: 12px 0;
-    padding: 18px;
+    margin: 13px 0;
+    padding: 20px;
     color: #ffffff;
     text-align: left;
-    background: linear-gradient(135deg, #1556b5, #247bd1);
-    border: 1px solid rgba(147, 197, 253, 0.4);
-    border-radius: 14px;
+    background: linear-gradient(
+        110deg,
+        rgba(21, 70, 145, 0.95),
+        rgba(49, 58, 133, 0.95)
+    );
+    border: 1px solid rgba(96, 165, 250, 0.38);
+    border-radius: 15px;
     font-size: 17px;
-    font-weight: bold;
+    font-weight: 800;
     cursor: pointer;
     transition: 0.2s ease;
 }
 
 .stage-button:hover {
     transform: translateX(5px);
-    background: linear-gradient(135deg, #0879e8, #38bdf8);
+    background: linear-gradient(110deg, #0879e8, #6251d7);
+    border-color: var(--blue);
+    box-shadow: 0 8px 22px rgba(37, 99, 235, 0.2);
+}
+
+.stage-button small {
+    display: inline-block;
+    margin-top: 7px;
+    color: #dbeafe;
+    font-size: 13px;
+    font-weight: 400;
 }
 
 /* =========================================
-   QUIZ
+   QUIZ INFO
    ========================================= */
 
 .quiz-info {
@@ -317,127 +470,323 @@ label {
     justify-content: space-between;
     gap: 10px;
     margin: 15px 0;
-    padding: 12px;
+    padding: 14px;
     color: #dbeafe;
-    background: rgba(30, 64, 125, 0.55);
+    background: rgba(30, 64, 125, 0.38);
+    border: 1px solid rgba(96, 165, 250, 0.22);
     border-radius: 12px;
 }
 
+.quiz-info p,
+.quiz-info span {
+    color: #dbeafe;
+}
+
+/* =========================================
+   TIMER
+   ========================================= */
+
 .timer-container {
+    display: block;
     width: 100%;
-    height: 13px;
-    margin: 15px 0 22px;
-    overflow: hidden;
-    background: #334155;
-    border-radius: 20px;
+    height: auto;
+    margin: 16px 0 22px;
+    padding: 14px;
+    overflow: visible;
+    color: #ffffff;
+    background: rgba(30, 64, 125, 0.35);
+    border: 1px solid rgba(96, 165, 250, 0.28);
+    border-radius: 13px;
+    text-align: center;
+}
+
+.timer-container p {
+    display: block;
+    margin: 0 0 11px;
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.5;
 }
 
 .timer-track {
+    display: block;
     width: 100%;
-    height: 100%;
+    height: 13px;
+    overflow: hidden;
+    background: #263750;
+    border-radius: 20px;
 }
 
 #timerBar {
+    display: block;
     width: 100%;
     height: 100%;
-    background: linear-gradient(90deg, #22c55e, #a3e635);
+    background: linear-gradient(90deg, #22c55e, #38bdf8, #8b5cf6);
     border-radius: 20px;
     transition: width 0.3s linear;
 }
 
+/* =========================================
+   QUESTION
+   ========================================= */
+
+#questionText {
+    margin: 22px 0;
+    color: #f8fbff;
+    font-size: clamp(19px, 3vw, 24px);
+    font-weight: 800;
+    line-height: 1.65;
+    text-align: left;
+}
+
 .answer-list {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
     margin: 22px 0;
 }
 
 .answer-button {
-    min-height: 65px;
-    padding: 15px;
-    color: #ffffff;
-    background: #174a91;
-    border: 2px solid #60a5fa;
+    min-width: 0;
+    min-height: 72px;
+    padding: 16px;
+    color: #f8fbff;
+    background: linear-gradient(
+        135deg,
+        rgba(23, 55, 105, 0.98),
+        rgba(37, 55, 111, 0.98)
+    );
+    border: 1px solid rgba(96, 165, 250, 0.58);
     border-radius: 13px;
     font-size: 16px;
-    font-weight: bold;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: left;
+    overflow-wrap: anywhere;
     cursor: pointer;
     transition: 0.2s ease;
 }
 
-.answer-button:hover {
-    background: #2563eb;
-    transform: translateY(-2px);
+.answer-button:hover:not(:disabled) {
+    background: linear-gradient(135deg, #126ed0, #5143b5);
+    border-color: var(--blue);
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(37, 99, 235, 0.22);
 }
 
 .answer-button:disabled {
-    cursor: not-allowed;
+    cursor: default;
+    opacity: 1;
+}
+
+/* ตอบถูก */
+.answer-button.correct {
+    color: #ffffff;
+    background: linear-gradient(135deg, #15803d, #16a34a);
+    border: 2px solid #4ade80;
+    box-shadow: 0 0 18px rgba(34, 197, 94, 0.18);
+}
+
+/* ตอบผิด: JavaScript ใช้ class incorrect */
+.answer-button.incorrect {
+    color: #ffffff;
+    background: linear-gradient(135deg, #991b1b, #dc2626);
+    border: 2px solid #f87171;
+    box-shadow: 0 0 18px rgba(239, 68, 68, 0.16);
+}
+
+/* รองรับ class wrong เผื่อใช้กับส่วนอื่น */
+.answer-button.wrong {
+    color: #ffffff;
+    background: linear-gradient(135deg, #991b1b, #dc2626);
+    border: 2px solid #f87171;
+}
+
+/* =========================================
+   FEEDBACK
+   ========================================= */
+
+#feedback {
+    margin-top: 18px;
+    text-align: center;
 }
 
 .feedback-correct {
     margin: 15px 0;
-    padding: 14px;
+    padding: 18px;
     color: #bbf7d0;
-    background: rgba(22, 163, 74, 0.2);
+    background: rgba(22, 163, 74, 0.13);
     border: 1px solid #22c55e;
-    border-radius: 12px;
+    border-radius: 13px;
+    text-align: left;
+}
+
+.feedback-correct h3 {
+    margin-top: 0;
+    color: #4ade80;
+}
+
+.feedback-correct p {
+    color: #dcfce7;
+    line-height: 1.7;
 }
 
 .feedback-incorrect {
     margin: 15px 0;
-    padding: 14px;
+    padding: 18px;
     color: #fecaca;
-    background: rgba(220, 38, 38, 0.2);
+    background: rgba(220, 38, 38, 0.13);
     border: 1px solid #ef4444;
-    border-radius: 12px;
+    border-radius: 13px;
+    text-align: left;
+}
+
+.feedback-incorrect h3 {
+    margin-top: 0;
+    color: #fca5a5;
+}
+
+.feedback-incorrect p {
+    color: #fee2e2;
+    line-height: 1.7;
 }
 
 /* =========================================
-   RESULT
+   STAGE RESULT
    ========================================= */
 
-.stage-score-item {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    margin: 10px 0;
-    padding: 14px;
-    color: #ffffff;
-    background: rgba(37, 99, 235, 0.25);
-    border: 1px solid rgba(147, 197, 253, 0.25);
-    border-radius: 12px;
+#stageResult {
+    line-height: 1.8;
 }
+
+#stageResult h3 {
+    color: var(--blue);
+}
+
+#stageResult h2 {
+    color: #c4b5fd;
+    font-size: clamp(23px, 4vw, 32px);
+}
+
+/* =========================================
+   FINAL RESULT
+   ========================================= */
 
 #resultScreen h2,
 #stageResultScreen h2 {
     color: #7dd3fc;
 }
 
+#finalScore {
+    margin: 20px 0;
+    color: var(--blue);
+    font-size: clamp(32px, 6vw, 48px);
+    font-weight: 900;
+    text-shadow: 0 0 20px rgba(56, 189, 248, 0.22);
+}
+
+#resultMessage {
+    color: #c4b5fd;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.8;
+}
+
+#stageScores {
+    margin-top: 20px;
+}
+
+.stage-score-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 11px 0;
+    padding: 15px;
+    color: #ffffff;
+    background: linear-gradient(
+        110deg,
+        rgba(37, 99, 235, 0.20),
+        rgba(109, 75, 190, 0.18)
+    );
+    border: 1px solid rgba(147, 197, 253, 0.25);
+    border-radius: 12px;
+    text-align: left;
+}
+
+.stage-score-item strong {
+    color: #bfdbfe;
+}
+
+.stage-score-item p {
+    margin: 0;
+    color: #dbeafe;
+    text-align: right;
+}
+
 /* =========================================
-   RESPONSIVE
+   GENERAL TEXT
    ========================================= */
 
-@media (max-width: 600px) {
+.content-card ul {
+    line-height: 1.8;
+}
+
+.content-card hr {
+    border: 0;
+    border-top: 1px solid rgba(148, 163, 184, 0.2);
+    margin: 22px 0;
+}
+
+/* =========================================
+   RESPONSIVE : TABLET
+   ========================================= */
+
+@media (max-width: 768px) {
     .screen {
-        padding: 16px 10px;
+        padding: 22px 13px;
     }
 
     .game-card,
     .content-card {
-        padding: 22px 16px;
+        padding: 28px 22px;
+    }
+
+    .answer-list {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .answer-button {
+        font-size: 15px;
+        padding: 13px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE : MOBILE
+   ========================================= */
+
+@media (max-width: 600px) {
+    .screen {
+        padding: 15px 10px;
+    }
+
+    .game-card,
+    .content-card {
+        padding: 23px 16px;
         border-radius: 18px;
     }
 
     .game-card h1 {
         font-size: 30px;
+        letter-spacing: 1px;
     }
 
-    .answer-list {
-        grid-template-columns: 1fr;
-    }
-
-    .answer-button {
-        min-height: 55px;
+    .game-card h2,
+    .content-card h2 {
+        font-size: 21px;
     }
 
     .primary-button,
@@ -445,15 +794,71 @@ label {
     .back-button {
         width: 100%;
         margin: 7px 0;
+        padding: 13px 16px;
+    }
+
+    .answer-list {
+        grid-template-columns: 1fr;
+    }
+
+    .answer-button {
+        min-height: 58px;
+        font-size: 15px;
+    }
+
+    .quiz-info {
+        justify-content: center;
+        text-align: center;
     }
 
     .stage-score-item {
         flex-direction: column;
-        text-align: center;
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .stage-score-item p {
+        text-align: left;
+    }
+
+    .student-item {
+        flex-direction: column;
+        align-items: flex-start;
     }
 
     #roomCodeDisplay {
         font-size: 22px;
         letter-spacing: 3px;
+    }
+
+    .timer-container p {
+        font-size: 18px;
+    }
+
+    .lesson-section {
+        padding: 17px;
+    }
+
+    .stage-button {
+        padding: 17px;
+        font-size: 15px;
+    }
+
+    .qr-container {
+        padding: 18px;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
     }
 }
