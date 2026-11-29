@@ -1,0 +1,166 @@
+
+/* ==================================
+   MICRO QUEST - ONLINE ROOM
+   ================================== */
+
+/* กล่อง QR Code */
+.qr-container {
+    margin: 25px auto;
+    padding: 24px;
+    max-width: 420px;
+    text-align: center;
+    background: #ffffff;
+    color: #202044;
+    border: 3px solid #a78bfa;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+}
+
+.qr-container h3 {
+    color: #5631a8;
+    margin-top: 0;
+    font-size: 22px;
+}
+
+#qrCode {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px auto;
+    min-height: 180px;
+}
+
+#qrCode img,
+#qrCode canvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    padding: 10px;
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 10px;
+}
+
+.qr-container p {
+    color: #33334d;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* สถานะห้อง */
+#roomStatus,
+#studentWaitingStatus {
+    margin-top: 15px;
+    padding: 12px;
+    color: #5631a8;
+    background: #f0eaff;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+/* รหัสห้อง */
+#roomCodeDisplay {
+    margin: 20px auto;
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    color: #ffffff;
+    letter-spacing: 4px;
+    overflow-wrap: anywhere;
+}
+
+/* รายชื่อนักเรียน */
+#teacherStudentList {
+    margin: 15px 0;
+    padding: 15px;
+    min-height: 50px;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    text-align: left;
+}
+
+#teacherStudentList p {
+    text-align: center;
+}
+
+/* ช่องกรอกข้อมูล */
+input,
+select {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    margin: 8px 0 16px;
+    padding: 13px 15px;
+    border: 2px solid #b8a2ed;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+/* ปุ่ม */
+.primary-button,
+.secondary-button,
+.back-button {
+    cursor: pointer;
+    margin: 8px 4px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.primary-button:hover,
+.secondary-button:hover,
+.back-button:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+.primary-button {
+    color: #ffffff;
+    background: linear-gradient(135deg, #7544d8, #a855f7);
+}
+
+.secondary-button {
+    color: #ffffff;
+    background: #2563eb;
+}
+
+.back-button {
+    color: #ffffff;
+    background: #64748b;
+}
+
+/* หน้าจอโทรศัพท์ */
+@media (max-width: 600px) {
+    .qr-container {
+        width: auto;
+        margin: 20px 0;
+        padding: 16px;
+    }
+
+    .qr-container h3 {
+        font-size: 19px;
+    }
+
+    #roomCodeDisplay {
+        font-size: 22px;
+        letter-spacing: 3px;
+    }
+
+    .primary-button,
+    .secondary-button,
+    .back-button {
+        box-sizing: border-box;
+        width: 100%;
+        margin: 7px 0;
+    }
+
+    input,
+    select {
+        font-size: 16px;
+    }
+}
