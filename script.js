@@ -1,8 +1,9 @@
 // ==========================================
 // MICRO QUEST : ผจญภัยโลกไมโครคอนโทรลเลอร์
 // TECH LAB ADVENTURE
+// ระบบคะแนนรายบุคคล + คะแนนเฉลี่ยรายทีม
 // คะแนนข้อละ 1 คะแนน / เวลาข้อละ 15 วินาที
-// คะแนนเต็ม 20 คะแนน
+// คะแนนเต็ม 20 คะแนนต่อคน
 // ==========================================
 
 
@@ -68,13 +69,10 @@ const stages = [
 
     {
         name: "ด่านที่ 1 : MICRO WORLD",
-
-        description:
-            "ทำความรู้จักกับโลกของไมโครคอนโทรลเลอร์",
+        description: "ทำความรู้จักกับโลกของไมโครคอนโทรลเลอร์",
 
         lesson: `
             <h3>ไมโครคอนโทรลเลอร์คืออะไร?</h3>
-
             <p>
                 ไมโครคอนโทรลเลอร์ คือ วงจรรวมขนาดเล็ก
                 ที่สามารถประมวลผลและควบคุมการทำงาน
@@ -82,7 +80,6 @@ const stages = [
             </p>
 
             <h3>หน้าที่สำคัญ</h3>
-
             <ul>
                 <li>รับข้อมูลจากอุปกรณ์อินพุต</li>
                 <li>ประมวลผลตามโปรแกรม</li>
@@ -96,106 +93,76 @@ const stages = [
         `,
 
         questions: [
-
             {
                 q: "ไมโครคอนโทรลเลอร์มีหน้าที่หลักอย่างไร?",
-
                 a: [
                     "แสดงภาพเท่านั้น",
                     "รับข้อมูล ประมวลผล และควบคุม",
                     "จ่ายไฟฟ้าอย่างเดียว",
                     "เก็บประจุไฟฟ้า"
                 ],
-
                 correct: 1,
-
-                explain:
-                    "ไมโครคอนโทรลเลอร์ทำหน้าที่รับข้อมูล ประมวลผลตามโปรแกรม และควบคุมอุปกรณ์"
+                explain: "ไมโครคอนโทรลเลอร์ทำหน้าที่รับข้อมูล ประมวลผลตามโปรแกรม และควบคุมอุปกรณ์"
             },
-
             {
                 q: "ข้อใดเป็นตัวอย่างการใช้งานไมโครคอนโทรลเลอร์?",
-
                 a: [
                     "ระบบเปิด-ปิดไฟอัตโนมัติ",
                     "สายไฟธรรมดา",
                     "สวิตช์กลไกทั่วไป",
                     "ปลั๊กไฟธรรมดา"
                 ],
-
                 correct: 0,
-
-                explain:
-                    "ระบบเปิด-ปิดไฟอัตโนมัติสามารถใช้ไมโครคอนโทรลเลอร์ควบคุมการทำงานได้"
+                explain: "ระบบเปิด-ปิดไฟอัตโนมัติสามารถใช้ไมโครคอนโทรลเลอร์ควบคุมการทำงานได้"
             },
-
             {
                 q: "ส่วนใดทำหน้าที่ประมวลผลคำสั่งในไมโครคอนโทรลเลอร์?",
-
                 a: [
                     "หลอดไฟ",
                     "ตัวต้านทาน",
                     "หน่วยประมวลผล",
                     "สายไฟ"
                 ],
-
                 correct: 2,
-
-                explain:
-                    "หน่วยประมวลผลทำหน้าที่ประมวลผลคำสั่งตามโปรแกรมที่กำหนด"
+                explain: "หน่วยประมวลผลทำหน้าที่ประมวลผลคำสั่งตามโปรแกรมที่กำหนด"
             },
-
             {
                 q: "ข้อมูลจากเซนเซอร์จัดเป็นข้อมูลประเภทใด?",
-
                 a: [
                     "ข้อมูลอินพุต",
                     "ข้อมูลเอาต์พุต",
                     "ข้อมูลเสียงเท่านั้น",
                     "ข้อมูลภาพเท่านั้น"
                 ],
-
                 correct: 0,
-
-                explain:
-                    "เซนเซอร์ทำหน้าที่ตรวจจับและส่งข้อมูลเข้าสู่ไมโครคอนโทรลเลอร์ จึงเป็นอินพุต"
+                explain: "เซนเซอร์ทำหน้าที่ตรวจจับและส่งข้อมูลเข้าสู่ไมโครคอนโทรลเลอร์ จึงเป็นอินพุต"
             },
-
             {
                 q: "ข้อใดเป็นอุปกรณ์เอาต์พุต?",
-
                 a: [
                     "เซนเซอร์วัดแสง",
                     "ปุ่มกด",
                     "หลอด LED",
                     "สวิตช์รับคำสั่ง"
                 ],
-
                 correct: 2,
-
-                explain:
-                    "หลอด LED เป็นอุปกรณ์เอาต์พุตที่รับคำสั่งจากไมโครคอนโทรลเลอร์"
+                explain: "หลอด LED เป็นอุปกรณ์เอาต์พุตที่รับคำสั่งจากไมโครคอนโทรลเลอร์"
             }
         ]
     },
 
-
     {
         name: "ด่านที่ 2 : ARDUINO ZONE",
-
-        description:
-            "สำรวจบอร์ด Arduino และส่วนประกอบต่าง ๆ",
+        description: "สำรวจบอร์ด Arduino และส่วนประกอบต่าง ๆ",
 
         lesson: `
             <h3>รู้จัก Arduino Uno</h3>
-
             <p>
                 Arduino Uno เป็นบอร์ดไมโครคอนโทรลเลอร์
                 ที่นิยมใช้ในการเรียนรู้และสร้างโครงงานควบคุมอุปกรณ์
             </p>
 
             <h3>ส่วนประกอบที่สำคัญ</h3>
-
             <ul>
                 <li>Digital Pins ใช้รับหรือส่งสัญญาณดิจิทัล</li>
                 <li>Analog Pins ใช้รับสัญญาณแอนะล็อก</li>
@@ -206,112 +173,81 @@ const stages = [
         `,
 
         questions: [
-
             {
                 q: "บอร์ดใดเป็นบอร์ดไมโครคอนโทรลเลอร์ที่ใช้ในการเรียนรู้ทั่วไป?",
-
                 a: [
                     "Arduino Uno",
                     "จอภาพ LCD",
                     "ลำโพง",
                     "หม้อแปลง"
                 ],
-
                 correct: 0,
-
-                explain:
-                    "Arduino Uno เป็นบอร์ดไมโครคอนโทรลเลอร์ที่นิยมใช้ในการเรียนรู้"
+                explain: "Arduino Uno เป็นบอร์ดไมโครคอนโทรลเลอร์ที่นิยมใช้ในการเรียนรู้"
             },
-
             {
                 q: "พอร์ต USB ของ Arduino Uno ใช้ทำอะไร?",
-
                 a: [
                     "วัดอุณหภูมิ",
                     "เชื่อมต่อกับคอมพิวเตอร์",
                     "เพิ่มแสงสว่าง",
                     "ขยายเสียง"
                 ],
-
                 correct: 1,
-
-                explain:
-                    "พอร์ต USB ใช้เชื่อมต่อบอร์ดกับคอมพิวเตอร์เพื่ออัปโหลดโปรแกรมและสื่อสารข้อมูล"
+                explain: "พอร์ต USB ใช้เชื่อมต่อบอร์ดกับคอมพิวเตอร์เพื่ออัปโหลดโปรแกรมและสื่อสารข้อมูล"
             },
-
             {
                 q: "ขา Digital Pins ใช้สำหรับอะไร?",
-
                 a: [
                     "รับหรือส่งสัญญาณดิจิทัล",
                     "เก็บประจุไฟฟ้า",
                     "เพิ่มแรงดันไฟฟ้า",
                     "แสดงภาพ"
                 ],
-
                 correct: 0,
-
-                explain:
-                    "ขา Digital ใช้รับหรือส่งสัญญาณดิจิทัล เช่น HIGH และ LOW"
+                explain: "ขา Digital ใช้รับหรือส่งสัญญาณดิจิทัล เช่น HIGH และ LOW"
             },
-
             {
                 q: "ปุ่ม Reset บนบอร์ด Arduino ใช้ทำอะไร?",
-
                 a: [
                     "ปิดหน้าจอ",
                     "ลบโปรแกรม",
                     "เริ่มการทำงานใหม่",
                     "เพิ่มแรงดันไฟฟ้า"
                 ],
-
                 correct: 2,
-
-                explain:
-                    "ปุ่ม Reset ใช้เริ่มการทำงานของโปรแกรมบนบอร์ดใหม่"
+                explain: "ปุ่ม Reset ใช้เริ่มการทำงานของโปรแกรมบนบอร์ดใหม่"
             },
-
             {
                 q: "ขา Analog Pins ใช้รับข้อมูลลักษณะใด?",
-
                 a: [
                     "ข้อมูลแอนะล็อก",
                     "ข้อมูลเสียงเท่านั้น",
                     "ข้อมูลตัวอักษรเท่านั้น",
                     "ข้อมูลจากอินเทอร์เน็ตเท่านั้น"
                 ],
-
                 correct: 0,
-
-                explain:
-                    "ขา Analog ใช้รับสัญญาณแอนะล็อกจากอุปกรณ์ เช่น เซนเซอร์วัดแสง"
+                explain: "ขา Analog ใช้รับสัญญาณแอนะล็อกจากอุปกรณ์ เช่น เซนเซอร์วัดแสง"
             }
         ]
     },
 
-
     {
         name: "ด่านที่ 3 : CIRCUIT MISSION",
-
-        description:
-            "ภารกิจทำความเข้าใจอินพุตและเอาต์พุต",
+        description: "ภารกิจทำความเข้าใจอินพุตและเอาต์พุต",
 
         lesson: `
             <h3>อินพุตและเอาต์พุต</h3>
-
             <p>
                 ระบบไมโครคอนโทรลเลอร์รับข้อมูลจากอินพุต
                 แล้วประมวลผลเพื่อสั่งงานเอาต์พุต
             </p>
 
             <h3>ตัวอย่างอุปกรณ์</h3>
-
             <ul>
                 <li>
                     อินพุต: ปุ่มกด เซนเซอร์วัดแสง
                     เซนเซอร์วัดอุณหภูมิ
                 </li>
-
                 <li>
                     เอาต์พุต: หลอด LED มอเตอร์
                     รีเลย์ และจอแสดงผล
@@ -325,99 +261,70 @@ const stages = [
         `,
 
         questions: [
-
             {
                 q: "ปุ่มกดจัดเป็นอุปกรณ์ประเภทใด?",
-
                 a: [
                     "เอาต์พุต",
                     "อินพุต",
                     "แหล่งจ่ายไฟ",
                     "อุปกรณ์ป้องกัน"
                 ],
-
                 correct: 1,
-
-                explain:
-                    "ปุ่มกดส่งข้อมูลเข้าสู่ไมโครคอนโทรลเลอร์ จึงเป็นอินพุต"
+                explain: "ปุ่มกดส่งข้อมูลเข้าสู่ไมโครคอนโทรลเลอร์ จึงเป็นอินพุต"
             },
-
             {
                 q: "หลอด LED จัดเป็นอุปกรณ์ประเภทใด?",
-
                 a: [
                     "อินพุต",
                     "เซนเซอร์",
                     "เอาต์พุต",
                     "หน่วยประมวลผล"
                 ],
-
                 correct: 2,
-
-                explain:
-                    "หลอด LED รับคำสั่งเพื่อแสดงผล จึงเป็นเอาต์พุต"
+                explain: "หลอด LED รับคำสั่งเพื่อแสดงผล จึงเป็นเอาต์พุต"
             },
-
             {
                 q: "เซนเซอร์วัดแสงใช้ทำหน้าที่ใด?",
-
                 a: [
                     "ตรวจจับความเข้มแสง",
                     "สร้างเสียง",
                     "แสดงข้อความ",
                     "ขับเคลื่อนล้อ"
                 ],
-
                 correct: 0,
-
-                explain:
-                    "เซนเซอร์วัดแสงตรวจจับระดับความเข้มแสงและส่งข้อมูลเข้าสู่ระบบ"
+                explain: "เซนเซอร์วัดแสงตรวจจับระดับความเข้มแสงและส่งข้อมูลเข้าสู่ระบบ"
             },
-
             {
                 q: "หากต้องการให้ LED ติดเมื่อกดปุ่ม ควรทำอย่างไร?",
-
                 a: [
                     "ให้ปุ่มรับข้อมูลและสั่ง LED ทำงาน",
                     "ถอดสายไฟทั้งหมด",
                     "ปิดบอร์ด Arduino",
                     "ต่อ LED เข้ากับจอภาพ"
                 ],
-
                 correct: 0,
-
-                explain:
-                    "ไมโครคอนโทรลเลอร์อ่านสถานะปุ่มกด แล้วสั่งให้ LED ทำงานตามเงื่อนไข"
+                explain: "ไมโครคอนโทรลเลอร์อ่านสถานะปุ่มกด แล้วสั่งให้ LED ทำงานตามเงื่อนไข"
             },
-
             {
                 q: "ข้อใดเรียงลำดับการทำงานของระบบได้ถูกต้อง?",
-
                 a: [
                     "เอาต์พุต → อินพุต → ประมวลผล",
                     "ประมวลผล → อินพุต → เอาต์พุต",
                     "อินพุต → ประมวลผล → เอาต์พุต",
                     "อินพุต → เอาต์พุต → อินพุต"
                 ],
-
                 correct: 2,
-
-                explain:
-                    "ระบบรับข้อมูลจากอินพุต จากนั้นประมวลผล และส่งคำสั่งไปยังเอาต์พุต"
+                explain: "ระบบรับข้อมูลจากอินพุต จากนั้นประมวลผล และส่งคำสั่งไปยังเอาต์พุต"
             }
         ]
     },
 
-
     {
         name: "ด่านที่ 4 : SMART LIFE",
-
-        description:
-            "ประยุกต์ใช้ไมโครคอนโทรลเลอร์ในชีวิตประจำวัน",
+        description: "ประยุกต์ใช้ไมโครคอนโทรลเลอร์ในชีวิตประจำวัน",
 
         lesson: `
             <h3>ไมโครคอนโทรลเลอร์ในชีวิตประจำวัน</h3>
-
             <p>
                 ไมโครคอนโทรลเลอร์สามารถนำไปประยุกต์ใช้
                 กับระบบอัตโนมัติได้หลากหลายรูปแบบ
@@ -437,85 +344,60 @@ const stages = [
         `,
 
         questions: [
-
             {
                 q: "หากต้องการเปิดไฟเมื่อบริเวณนั้นมืด ควรใช้อุปกรณ์ใดตรวจจับ?",
-
                 a: [
                     "เซนเซอร์วัดแสง",
                     "ลำโพง",
                     "มอเตอร์",
                     "จอ LCD"
                 ],
-
                 correct: 0,
-
-                explain:
-                    "เซนเซอร์วัดแสงใช้ตรวจจับความเข้มแสงเพื่อให้ระบบสั่งเปิดไฟได้"
+                explain: "เซนเซอร์วัดแสงใช้ตรวจจับความเข้มแสงเพื่อให้ระบบสั่งเปิดไฟได้"
             },
-
             {
                 q: "ระบบรดน้ำต้นไม้อัตโนมัติควรใช้เซนเซอร์ใด?",
-
                 a: [
                     "เซนเซอร์เสียง",
                     "เซนเซอร์ความชื้นในดิน",
                     "เซนเซอร์สี",
                     "เซนเซอร์แม่เหล็ก"
                 ],
-
                 correct: 1,
-
-                explain:
-                    "เซนเซอร์ความชื้นในดินใช้ตรวจสอบความชื้นเพื่อควบคุมการรดน้ำ"
+                explain: "เซนเซอร์ความชื้นในดินใช้ตรวจสอบความชื้นเพื่อควบคุมการรดน้ำ"
             },
-
             {
                 q: "หากต้องการให้ระบบแจ้งเตือนเมื่อมีคนเดินผ่าน ควรใช้อุปกรณ์ใด?",
-
                 a: [
                     "เซนเซอร์ตรวจจับการเคลื่อนไหว",
                     "ตัวต้านทาน",
                     "หลอด LED อย่างเดียว",
                     "สาย USB"
                 ],
-
                 correct: 0,
-
-                explain:
-                    "เซนเซอร์ตรวจจับการเคลื่อนไหวสามารถตรวจจับการเคลื่อนที่ของบุคคลได้"
+                explain: "เซนเซอร์ตรวจจับการเคลื่อนไหวสามารถตรวจจับการเคลื่อนที่ของบุคคลได้"
             },
-
             {
                 q: "ข้อใดเป็นประโยชน์ของระบบอัตโนมัติ?",
-
                 a: [
                     "เพิ่มความสะดวกในการทำงาน",
                     "ทำให้ต้องควบคุมด้วยมือทุกครั้ง",
                     "ทำให้ระบบไม่ต้องใช้ไฟฟ้า",
                     "ทำให้ไม่ต้องมีอุปกรณ์"
                 ],
-
                 correct: 0,
-
-                explain:
-                    "ระบบอัตโนมัติช่วยเพิ่มความสะดวก ลดขั้นตอน และช่วยควบคุมการทำงาน"
+                explain: "ระบบอัตโนมัติช่วยเพิ่มความสะดวก ลดขั้นตอน และช่วยควบคุมการทำงาน"
             },
-
             {
                 q: "ก่อนสร้างระบบควบคุมอัตโนมัติควรทำสิ่งใด?",
-
                 a: [
                     "เลือกอุปกรณ์แบบสุ่ม",
                     "ต่อวงจรโดยไม่ตรวจสอบ",
                     "กำหนดหน้าที่และเลือกอุปกรณ์ให้เหมาะสม",
                     "จ่ายไฟทันทีโดยไม่ทดสอบ"
                 ],
-
                 correct: 2,
-
-                explain:
-                    "ควรกำหนดหน้าที่ของระบบและเลือกอุปกรณ์ให้เหมาะสมก่อนประกอบและทดสอบ"
+                explain: "ควรกำหนดหน้าที่ของระบบและเลือกอุปกรณ์ให้เหมาะสมก่อนประกอบและทดสอบ"
             }
         ]
     }
@@ -642,11 +524,8 @@ async function createRoom() {
         await database.ref("rooms/" + roomCode).set({
 
             roomCode: roomCode,
-
             teacherName: teacherName,
-
             teacherId: currentUser.uid,
-
             status: "waiting",
 
             createdAt:
@@ -676,10 +555,7 @@ async function createRoom() {
 
             roomCodeDisplay.innerHTML = `
                 <h2>รหัสห้องเกม</h2>
-
-                <div class="room-code">
-                    ${roomCode}
-                </div>
+                <div class="room-code">${roomCode}</div>
             `;
         }
 
@@ -737,19 +613,188 @@ function createQRCode() {
         encodeURIComponent(roomCode);
 
     new QRCode(qrElement, {
-
         text: joinURL,
-
         width: 180,
-
         height: 180,
-
         correctLevel: QRCode.CorrectLevel.L
     });
 }
 
 
-// 8. ติดตามนักเรียน
+// 8. ระบบคำนวณคะแนนทีม
+
+function calculateTeamResults(students) {
+
+    const teamResults = {};
+
+    Object.values(students || {}).forEach(student => {
+
+        const teamName = String(student.team || "ไม่ระบุทีม");
+
+        if (!teamResults[teamName]) {
+
+            teamResults[teamName] = {
+                team: teamName,
+                members: 0,
+                finishedMembers: 0,
+                totalScore: 0,
+                averageScore: 0,
+                players: []
+            };
+        }
+
+        const team = teamResults[teamName];
+
+        team.members++;
+
+        team.players.push(student);
+
+        // คิดค่าเฉลี่ยเฉพาะสมาชิกที่เล่นจบแล้ว
+        if (student.finished === true) {
+
+            team.finishedMembers++;
+
+            team.totalScore += Number(student.score || 0);
+        }
+    });
+
+    Object.values(teamResults).forEach(team => {
+
+        team.averageScore =
+            team.finishedMembers > 0
+                ? team.totalScore / team.finishedMembers
+                : 0;
+    });
+
+    return Object.values(teamResults).sort(
+        (a, b) => b.averageScore - a.averageScore
+    );
+}
+
+
+// 9. แสดงกระดานคะแนนทีมให้ครู
+
+function renderTeacherScoreboard(students) {
+
+    const listElement =
+        document.getElementById("teacherStudentList");
+
+    if (!listElement) return;
+
+    const studentEntries =
+        Object.entries(students || {});
+
+    if (studentEntries.length === 0) {
+
+        listElement.innerHTML =
+            "<p>ยังไม่มีนักเรียนเข้าร่วม</p>";
+
+        return;
+    }
+
+    const teamResults =
+        calculateTeamResults(students);
+
+    const teamHTML = teamResults.map((team, index) => {
+
+        const rankIcon =
+            index === 0 ? "🥇" :
+            index === 1 ? "🥈" :
+            index === 2 ? "🥉" : "🏅";
+
+        const average =
+            team.averageScore.toFixed(2);
+
+        return `
+            <div class="team-score-card">
+
+                <div class="team-score-heading">
+
+                    <strong>
+                        ${rankIcon} ${escapeHTML(team.team)}
+                    </strong>
+
+                    <span>
+                        ${average} / 20 คะแนน
+                    </span>
+
+                </div>
+
+                <div class="team-score-detail">
+
+                    คะแนนรวม:
+                    ${team.totalScore}
+
+                    |
+
+                    เล่นจบ:
+                    ${team.finishedMembers}/${team.members} คน
+
+                </div>
+
+                <div class="team-score-bar">
+
+                    <div
+                        class="team-score-progress"
+                        style="width:${Math.min(team.averageScore / MAX_SCORE * 100, 100)}%"
+                    ></div>
+
+                </div>
+
+            </div>
+        `;
+    }).join("");
+
+    const studentHTML = studentEntries.map(
+        ([uid, student], index) => `
+
+            <div class="student-item">
+
+                <strong>
+                    ${index + 1}.
+                    ${escapeHTML(student.name || "ไม่ระบุชื่อ")}
+                </strong>
+
+                <span>
+                    ทีม ${escapeHTML(student.team || "-")}
+                </span>
+
+                <span>
+                    คะแนน ${Number(student.score || 0)}/20
+                </span>
+
+                <span>
+                    ${student.finished ? "เสร็จสิ้น" : "กำลังเล่น"}
+                </span>
+
+            </div>
+
+        `
+    ).join("");
+
+    listElement.innerHTML = `
+
+        <div class="team-scoreboard">
+
+            <h3>🏆 กระดานคะแนนทีม</h3>
+
+            ${teamHTML}
+
+        </div>
+
+        <div class="individual-scoreboard">
+
+            <h3>คะแนนรายบุคคล</h3>
+
+            ${studentHTML}
+
+        </div>
+
+    `;
+}
+
+
+// 10. ติดตามนักเรียนและคะแนนทีม
 
 function listenToStudents() {
 
@@ -764,57 +809,25 @@ function listenToStudents() {
 
     studentsListener = snapshot => {
 
-        const listElement =
-            document.getElementById("teacherStudentList");
-
-        if (!listElement) return;
-
         const students = snapshot.val() || {};
 
-        const studentEntries =
-            Object.entries(students);
-
-        if (studentEntries.length === 0) {
-
-            listElement.innerHTML =
-                "<p>ยังไม่มีนักเรียนเข้าร่วม</p>";
-
-        } else {
-
-            listElement.innerHTML =
-                studentEntries.map(([uid, student], index) => `
-
-                    <div class="student-item">
-
-                        <strong>
-                            ${index + 1}.
-                            ${escapeHTML(student.name || "ไม่ระบุชื่อ")}
-                        </strong>
-
-                        <span>
-                            ทีม ${escapeHTML(student.team || "-")}
-                        </span>
-
-                        <span>
-                            คะแนน ${Number(student.score || 0)}/20
-                        </span>
-
-                        <span>
-                            ${student.finished ? "เสร็จสิ้น" : "กำลังเล่น"}
-                        </span>
-
-                    </div>
-
-                `).join("");
-        }
+        renderTeacherScoreboard(students);
 
         const roomStatusElement =
             document.getElementById("roomStatus");
 
         if (roomStatusElement) {
 
+            const studentCount =
+                Object.keys(students).length;
+
+            const finishedCount =
+                Object.values(students).filter(
+                    student => student.finished === true
+                ).length;
+
             roomStatusElement.textContent =
-                `มีนักเรียนเข้าร่วม ${studentEntries.length} คน`;
+                `นักเรียน ${studentCount} คน | เล่นจบแล้ว ${finishedCount} คน`;
         }
     };
 
@@ -822,7 +835,7 @@ function listenToStudents() {
 }
 
 
-// 9. นักเรียนเข้าร่วมห้อง
+// 11. นักเรียนเข้าร่วมห้อง
 
 async function joinRoom() {
 
@@ -845,9 +858,7 @@ async function joinRoom() {
 
         if (!/^\d{6}$/.test(code)) {
 
-            alert(
-                "ไม่พบรหัสห้อง กรุณาสแกน QR Code ใหม่"
-            );
+            alert("ไม่พบรหัสห้อง กรุณาสแกน QR Code ใหม่");
 
             return;
         }
@@ -868,9 +879,7 @@ async function joinRoom() {
 
         if (!roomSnapshot.exists()) {
 
-            alert(
-                "ไม่พบห้องเกมนี้ กรุณาตรวจสอบ QR Code"
-            );
+            alert("ไม่พบห้องเกมนี้ กรุณาตรวจสอบ QR Code");
 
             return;
         }
@@ -879,17 +888,13 @@ async function joinRoom() {
 
         if (roomData.status !== "waiting") {
 
-            alert(
-                "ห้องนี้เริ่มเกมไปแล้ว หรือปิดรับนักเรียนแล้ว"
-            );
+            alert("ห้องนี้เริ่มเกมไปแล้ว หรือปิดรับนักเรียนแล้ว");
 
             return;
         }
 
         roomCode = code;
-
         playerName = name;
-
         playerTeam = team;
 
         await database.ref(
@@ -897,19 +902,14 @@ async function joinRoom() {
         ).set({
 
             uid: currentUser.uid,
-
             name: playerName,
-
             team: playerTeam,
 
             score: 0,
-
             stageScores: [0, 0, 0, 0],
-
             stageCorrect: [0, 0, 0, 0],
 
             currentStage: 0,
-
             currentQuestion: 0,
 
             finished: false,
@@ -935,14 +935,12 @@ async function joinRoom() {
 
         console.error(error);
 
-        alert(
-            "เข้าร่วมห้องไม่สำเร็จ: " + error.message
-        );
+        alert("เข้าร่วมห้องไม่สำเร็จ: " + error.message);
     }
 }
 
 
-// 10. รอครูเริ่มเกม
+// 12. รอครูเริ่มเกม
 
 function listenForGameStart() {
 
@@ -986,7 +984,7 @@ function listenForGameStart() {
 }
 
 
-// 11. ครูเริ่มเกม
+// 13. ครูเริ่มเกม
 
 async function startMultiplayerGame() {
 
@@ -1054,14 +1052,12 @@ async function startMultiplayerGame() {
 
         console.error(error);
 
-        alert(
-            "เริ่มเกมไม่สำเร็จ: " + error.message
-        );
+        alert("เริ่มเกมไม่สำเร็จ: " + error.message);
     }
 }
 
 
-// 12. บทเรียน
+// 14. บทเรียน
 
 function loadLesson() {
 
@@ -1084,7 +1080,7 @@ function loadLesson() {
 }
 
 
-// 13. เล่นเสียงบทเรียนจาก MP3
+// 15. เล่นเสียงบทเรียนจาก MP3
 
 async function playLessonAudio() {
 
@@ -1129,7 +1125,7 @@ async function playLessonAudio() {
 }
 
 
-// 14. หยุดเสียงบทเรียน
+// 16. หยุดเสียงบทเรียน
 
 function stopLessonAudio() {
 
@@ -1150,7 +1146,7 @@ function stopLessonAudio() {
 }
 
 
-// 15. แสดงด่านแบบ Mission Cards
+// 17. แสดงด่านแบบ Mission Cards
 
 function showStages() {
 
@@ -1159,12 +1155,7 @@ function showStages() {
 
     if (!stageList) return;
 
-    const stageIcons = [
-        "01",
-        "02",
-        "03",
-        "04"
-    ];
+    const stageIcons = ["01", "02", "03", "04"];
 
     const stageLabels = [
         "MICROCONTROLLER BASICS",
@@ -1209,7 +1200,7 @@ function showStages() {
 }
 
 
-// 16. เริ่มด่าน
+// 18. เริ่มด่าน
 
 function startStage(stageIndex) {
 
@@ -1226,9 +1217,6 @@ function startStage(stageIndex) {
 
     currentQuestion = 0;
 
-    // ไม่ลบคะแนนเดิมของด่าน
-    // เพื่อป้องกันคะแนนหายเมื่อกลับมาเปิดด่านอีกครั้ง
-
     totalScore = stageScores.reduce(
         (sum, score) => sum + score,
         0
@@ -1240,7 +1228,7 @@ function startStage(stageIndex) {
 }
 
 
-// 17. แสดงคำถาม
+// 19. แสดงคำถาม
 
 function showQuestion() {
 
@@ -1324,7 +1312,7 @@ function showQuestion() {
 }
 
 
-// 18. จับเวลา 15 วินาที
+// 20. จับเวลา 15 วินาที
 
 function startTimer() {
 
@@ -1349,7 +1337,7 @@ function startTimer() {
 }
 
 
-// 19. แสดงเวลาและแถบเวลา
+// 21. แสดงเวลาและแถบเวลา
 
 function updateTimerDisplay() {
 
@@ -1397,7 +1385,7 @@ function updateTimerDisplay() {
 }
 
 
-// 20. ตรวจคำตอบและคิดคะแนน
+// 22. ตรวจคำตอบและคิดคะแนน
 
 function checkAnswer(selectedIndex) {
 
@@ -1430,10 +1418,7 @@ function checkAnswer(selectedIndex) {
         }
     });
 
-
     if (selectedIndex === question.correct) {
-
-        // ตอบถูกได้ 1 คะแนน
 
         totalScore += POINTS_PER_QUESTION;
 
@@ -1442,10 +1427,7 @@ function checkAnswer(selectedIndex) {
 
         stageCorrect[currentStage]++;
 
-        totalScore = Math.min(
-            totalScore,
-            MAX_SCORE
-        );
+        totalScore = Math.min(totalScore, MAX_SCORE);
 
         stageScores[currentStage] = Math.min(
             stageScores[currentStage],
@@ -1511,8 +1493,6 @@ function checkAnswer(selectedIndex) {
 
     saveStudentProgress();
 
-    // ปุ่มไปข้อถัดไป
-
     if (feedback) {
 
         const nextButton =
@@ -1536,7 +1516,7 @@ function checkAnswer(selectedIndex) {
 }
 
 
-// 21. ไปข้อถัดไป
+// 23. ไปข้อถัดไป
 
 function nextQuestion() {
 
@@ -1553,7 +1533,7 @@ function nextQuestion() {
 }
 
 
-// 22. สรุปผลแต่ละด่าน
+// 24. สรุปผลแต่ละด่าน
 
 function showStageResult() {
 
@@ -1630,7 +1610,7 @@ function showStageResult() {
 }
 
 
-// 23. ไปด่านถัดไป
+// 25. ไปด่านถัดไป
 
 function continueAfterStage() {
 
@@ -1645,7 +1625,7 @@ function continueAfterStage() {
 }
 
 
-// 24. สรุปคะแนนรวม
+// 26. สรุปคะแนนรวม
 
 function showFinalResult() {
 
@@ -1656,10 +1636,7 @@ function showFinalResult() {
         0
     );
 
-    totalScore = Math.min(
-        totalScore,
-        MAX_SCORE
-    );
+    totalScore = Math.min(totalScore, MAX_SCORE);
 
     const finalScore =
         document.getElementById("finalScore");
@@ -1732,12 +1709,14 @@ function showFinalResult() {
 
             finishedAt:
                 firebase.database.ServerValue.TIMESTAMP
+        }).catch(error => {
+            console.error("บันทึกสถานะจบเกมไม่สำเร็จ:", error);
         });
     }
 }
 
 
-// 25. บันทึกคะแนนนักเรียน
+// 27. บันทึกคะแนนนักเรียน
 
 function saveStudentProgress(finished = false) {
 
@@ -1775,7 +1754,7 @@ function saveStudentProgress(finished = false) {
 }
 
 
-// 26. รีเซ็ตเกม
+// 28. รีเซ็ตเกม
 
 function resetGame() {
 
@@ -1799,7 +1778,7 @@ function resetGame() {
 }
 
 
-// 27. เล่นอีกครั้ง
+// 29. เล่นอีกครั้ง
 
 function restartGame() {
 
@@ -1835,7 +1814,7 @@ function restartGame() {
 }
 
 
-// 28. เสียงเอฟเฟกต์ตอบถูกและตอบผิด
+// 30. เสียงเอฟเฟกต์ตอบถูกและตอบผิด
 
 let audioContext = null;
 
@@ -1922,7 +1901,7 @@ function playTone(type) {
 }
 
 
-// 29. เปิด-ปิดเสียง
+// 31. เปิด-ปิดเสียง
 
 function toggleSound() {
 
@@ -1941,7 +1920,7 @@ function toggleSound() {
 }
 
 
-// 30. กลับหน้าหลัก
+// 32. กลับหน้าหลัก
 
 function backToHome() {
 
@@ -1953,27 +1932,23 @@ function backToHome() {
 }
 
 
-// 31. ป้องกัน HTML แปลกปลอม
+// 33. ป้องกัน HTML แปลกปลอม
 
 function escapeHTML(value) {
 
     return String(value).replace(/[&<>"']/g, character => ({
 
         "&": "&amp;",
-
         "<": "&lt;",
-
         ">": "&gt;",
-
         '"': "&quot;",
-
         "'": "&#039;"
 
     })[character]);
 }
 
 
-// 32. เตรียมเกมเมื่อเปิดเว็บไซต์
+// 34. เตรียมเกมเมื่อเปิดเว็บไซต์
 
 window.addEventListener("load", () => {
 
