@@ -9,7 +9,7 @@
 </head>
 <body>
 
-    <!-- หน้าแรก -->
+    <!-- หน้าแรกสำหรับครู -->
     <section id="homeScreen" class="screen active">
         <div class="game-card">
             <h1>MICRO QUEST</h1>
@@ -31,7 +31,9 @@
             <button class="secondary-button" onclick="showStudentJoin()">
                 นักเรียนเข้าร่วมเกม
             </button>
-            <button class="back-button" onclick="showHome()">กลับหน้าหลัก</button>
+            <button class="back-button" onclick="showHome()">
+                กลับหน้าหลัก
+            </button>
         </div>
     </section>
 
@@ -50,7 +52,6 @@
             <div id="teacherRoomInfo" style="display:none;">
                 <div id="roomCodeDisplay"></div>
 
-                <!-- พื้นที่แสดง QR Code -->
                 <div id="qrContainer" class="qr-container" style="display:none;">
                     <h3>สแกน QR Code เพื่อเข้าร่วมเกม</h3>
                     <div id="qrCode"></div>
@@ -68,47 +69,47 @@
                 เริ่มเกม
             </button>
 
-            <button class="back-button" onclick="showRoleSelection()">ย้อนกลับ</button>
+            <button class="back-button" onclick="showRoleSelection()">
+                ย้อนกลับ
+            </button>
         </div>
     </section>
 
     <!-- หน้านักเรียนเข้าห้อง -->
-    
-<!-- หน้านักเรียนเข้าห้อง -->
-<section id="studentJoinScreen" class="screen">
-    <div class="game-card">
-        <h1>MICRO QUEST</h1>
-        <h2>เข้าร่วมเกม</h2>
+    <section id="studentJoinScreen" class="screen">
+        <div class="game-card">
+            <h1>MICRO QUEST</h1>
+            <h2>เข้าร่วมเกม</h2>
 
-        <!-- เก็บรหัสห้องไว้ให้ระบบ แต่ไม่แสดงให้นักเรียนเห็น -->
-        <input type="hidden" id="studentRoomCode">
+            <input type="hidden" id="studentRoomCode">
 
-        <label for="studentName">ชื่อ - นามสกุล</label>
-        <input type="text" id="studentName"
-               placeholder="กรอกชื่อและนามสกุล">
+            <label for="studentName">ชื่อ - นามสกุล</label>
+            <input type="text" id="studentName"
+                   placeholder="กรอกชื่อและนามสกุล">
 
-        <label for="studentTeam">เลือกทีม</label>
-        <select id="studentTeam">
-            <option value="">เลือกทีม</option>
-            <option value="1">ทีม 1</option>
-            <option value="2">ทีม 2</option>
-            <option value="3">ทีม 3</option>
-            <option value="4">ทีม 4</option>
-        </select>
+            <label for="studentTeam">เลือกทีม</label>
+            <select id="studentTeam">
+                <option value="">เลือกทีม</option>
+                <option value="1">ทีม 1</option>
+                <option value="2">ทีม 2</option>
+                <option value="3">ทีม 3</option>
+                <option value="4">ทีม 4</option>
+            </select>
 
-        <button class="primary-button" onclick="joinRoom()">
-            เข้าร่วมเกม
-        </button>
-    </div>
-</section>
+            <button class="primary-button" onclick="joinRoom()">
+                เข้าร่วมเกม
+            </button>
+        </div>
+    </section>
 
-    <!-- หน้ารอนักเรียน -->
+    <!-- หน้ารอครูเริ่มเกม -->
     <section id="studentWaitingScreen" class="screen">
         <div class="game-card">
-            <h2>รอครูเริ่มเกม</h2>
-            <p>คุณเข้าร่วมห้องเกมแล้ว</p>
-            <p>โปรดรอครูผู้ควบคุมเริ่มกิจกรรม</p>
-            <p id="studentWaitingStatus">กำลังรอครูเริ่มเกม...</p>
+            <h1>MICRO QUEST</h1>
+            <h2>เข้าร่วมห้องเรียบร้อยแล้ว</h2>
+            <p id="studentWaitingStatus">
+                กำลังรอครูเริ่มเกม...
+            </p>
         </div>
     </section>
 
@@ -116,10 +117,12 @@
     <section id="learningScreen" class="screen">
         <div class="content-card">
             <h2>เรียนรู้ก่อนออกผจญภัย</h2>
+
             <div id="lessonContent"></div>
 
             <div class="audio-controls">
                 <h3>เสียงประกอบบทเรียน</h3>
+
                 <audio id="lessonAudio" controls>
                     <source src="audio/lesson1.mp3" type="audio/mpeg">
                     เบราว์เซอร์ไม่รองรับการเล่นเสียง
@@ -129,6 +132,7 @@
                     <button class="secondary-button" onclick="playLessonAudio()">
                         เล่นเสียง
                     </button>
+
                     <button class="secondary-button" onclick="stopLessonAudio()">
                         หยุดเสียง
                     </button>
@@ -155,18 +159,23 @@
             <h2 id="stageName">MICRO QUEST</h2>
 
             <div class="quiz-info">
-                <p>ข้อที่ <span id="questionNumber">1</span></p>
+                <p>ข้อที่ <span id="questionNumber">1/5</span></p>
                 <p>คะแนน <span id="score">0</span></p>
             </div>
 
             <div class="timer-container">
-                <p>เวลาที่เหลือ: <span id="timer">15</span> วินาที</p>
+                <p>
+                    เวลาที่เหลือ:
+                    <span id="timer">15</span> วินาที
+                </p>
+
                 <div class="timer-track">
                     <div id="timerBar"></div>
                 </div>
             </div>
 
             <h3 id="questionText">คำถามจะแสดงที่นี่</h3>
+
             <div id="answerList" class="answer-list"></div>
             <div id="feedback"></div>
         </div>
@@ -186,14 +195,15 @@
             <h2>จบภารกิจ MICRO QUEST</h2>
 
             <h3>คะแนนรวมของคุณ</h3>
-            <div id="finalScore">0 / 20</div>
+            <div id="finalScore">0 คะแนน</div>
 
             <p id="resultMessage"></p>
 
             <h3>คะแนนแต่ละด่าน</h3>
             <div id="stageScores"></div>
 
-            <button id="restartButton" class="primary-button"
+            <button id="restartButton"
+                    class="primary-button"
                     onclick="restartGame()">
                 เล่นอีกครั้ง
             </button>
