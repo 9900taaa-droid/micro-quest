@@ -1,229 +1,520 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MICRO QUEST</title>
+    <meta name="theme-color" content="#071126">
+    <title>MICRO QUEST | ผจญภัยโลกไมโครคอนโทรลเลอร์</title>
+
     <link rel="stylesheet" href="style.css">
-</head>
-<body>
 
-    <!-- หน้าแรกสำหรับครู -->
-    <section id="homeScreen" class="screen active">
-        <div class="game-card">
-            <h1>MICRO QUEST</h1>
-            <h2>ผจญภัยโลกไมโครคอนโทรลเลอร์</h2>
-            <p>ออกเดินทางสู่โลกแห่งไมโครคอนโทรลเลอร์</p>
-            <button class="primary-button" onclick="showRoleSelection()">
-                เริ่มเกม
-            </button>
-        </div>
-    </section>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- เลือกบทบาท -->
-    <section id="roleScreen" class="screen">
-        <div class="game-card">
-            <h2>เลือกบทบาทของคุณ</h2>
-            <button class="primary-button" onclick="showTeacherSetup()">
-                ครูผู้ควบคุมเกม
-            </button>
-            <button class="secondary-button" onclick="showStudentJoin()">
-                นักเรียนเข้าร่วมเกม
-            </button>
-            <button class="back-button" onclick="showHome()">
-                กลับหน้าหลัก
-            </button>
-        </div>
-    </section>
-
-    <!-- หน้าครูสร้างห้อง -->
-    <section id="teacherSetupScreen" class="screen">
-        <div class="game-card">
-            <h2>สร้างห้องเกม</h2>
-
-            <label for="teacherName">ชื่อครูผู้ควบคุม</label>
-            <input type="text" id="teacherName" placeholder="กรอกชื่อครู">
-
-            <button class="primary-button" onclick="createRoom()">
-                สร้างห้องเกม
-            </button>
-
-            <div id="teacherRoomInfo" style="display:none;">
-                <div id="roomCodeDisplay"></div>
-
-                <div id="qrContainer" class="qr-container" style="display:none;">
-                    <h3>สแกน QR Code เพื่อเข้าร่วมเกม</h3>
-                    <div id="qrCode"></div>
-                    <p>ให้นักเรียนเปิดกล้องโทรศัพท์แล้วสแกน QR Code นี้</p>
-                    <p id="roomStatus">กำลังรอนักเรียนเข้าร่วม...</p>
-                </div>
-            </div>
-
-            <h3>รายชื่อนักเรียนที่เข้าร่วม</h3>
-            <div id="teacherStudentList">
-                <p>ยังไม่มีนักเรียนเข้าร่วม</p>
-            </div>
-
-            <button class="primary-button" onclick="startMultiplayerGame()">
-                เริ่มเกม
-            </button>
-
-            <button class="back-button" onclick="showRoleSelection()">
-                ย้อนกลับ
-            </button>
-        </div>
-    </section>
-
-    <!-- หน้านักเรียนเข้าห้อง -->
-    <section id="studentJoinScreen" class="screen">
-        <div class="game-card">
-            <h1>MICRO QUEST</h1>
-            <h2>เข้าร่วมเกม</h2>
-
-            <input type="hidden" id="studentRoomCode">
-
-            <label for="studentName">ชื่อ - นามสกุล</label>
-            <input type="text" id="studentName"
-                   placeholder="กรอกชื่อและนามสกุล">
-
-            <label for="studentTeam">เลือกทีม</label>
-            <select id="studentTeam">
-                <option value="">เลือกทีม</option>
-                <option value="1">ทีม 1</option>
-                <option value="2">ทีม 2</option>
-                <option value="3">ทีม 3</option>
-                <option value="4">ทีม 4</option>
-            </select>
-
-            <button class="primary-button" onclick="joinRoom()">
-                เข้าร่วมเกม
-            </button>
-        </div>
-    </section>
-
-    <!-- หน้ารอครูเริ่มเกม -->
-    <section id="studentWaitingScreen" class="screen">
-        <div class="game-card">
-            <h1>MICRO QUEST</h1>
-            <h2>เข้าร่วมห้องเรียบร้อยแล้ว</h2>
-            <p id="studentWaitingStatus">
-                กำลังรอครูเริ่มเกม...
-            </p>
-        </div>
-    </section>
-
-    <!-- หน้าเรียนรู้ -->
-    <section id="learningScreen" class="screen">
-        <div class="content-card">
-            <h2>เรียนรู้ก่อนออกผจญภัย</h2>
-
-            <div id="lessonContent"></div>
-
-            <div class="audio-controls">
-                <h3>เสียงประกอบบทเรียน</h3>
-
-                <audio id="lessonAudio" controls>
-                    <source src="lesson1.mp3" type="audio/mpeg">
-                    เบราว์เซอร์ไม่รองรับการเล่นเสียง
-                </audio>
-
-                <div>
-                    <button class="secondary-button" onclick="playLessonAudio()">
-                        เล่นเสียง
-                    </button>
-
-                    <button class="secondary-button" onclick="stopLessonAudio()">
-                        หยุดเสียง
-                    </button>
-                </div>
-            </div>
-
-            <button class="primary-button" onclick="showStages()">
-                เข้าสู่ด่านผจญภัย
-            </button>
-        </div>
-    </section>
-
-    <!-- หน้าเลือกด่าน -->
-    <section id="stageScreen" class="screen">
-        <div class="game-card">
-            <h2>เลือกด่านผจญภัย</h2>
-            <div id="stageList"></div>
-        </div>
-    </section>
-
-    <!-- หน้าเกมตอบคำถาม -->
-    <section id="quizScreen" class="screen">
-        <div class="game-card">
-            <h2 id="stageName">MICRO QUEST</h2>
-
-            <div class="quiz-info">
-                <p>ข้อที่ <span id="questionNumber">1/5</span></p>
-                <p>คะแนน <span id="score">0</span></p>
-            </div>
-
-            <div class="timer-container">
-                <p>
-                    เวลาที่เหลือ:
-                    <span id="timer">15</span> วินาที
-                </p>
-
-                <div class="timer-track">
-                    <div id="timerBar"></div>
-                </div>
-            </div>
-
-            <h3 id="questionText">คำถามจะแสดงที่นี่</h3>
-
-            <div id="answerList" class="answer-list"></div>
-            <div id="feedback"></div>
-        </div>
-    </section>
-
-    <!-- หน้าสรุปคะแนนแต่ละด่าน -->
-    <section id="stageResultScreen" class="screen">
-        <div class="game-card">
-            <h2>สรุปผลด่าน</h2>
-            <div id="stageResult"></div>
-        </div>
-    </section>
-
-    <!-- หน้าสรุปคะแนนสุดท้าย -->
-    <section id="resultScreen" class="screen">
-        <div class="game-card">
-            <h2>จบภารกิจ MICRO QUEST</h2>
-
-            <h3>คะแนนรวมของคุณ</h3>
-            <div id="finalScore">0 คะแนน</div>
-
-            <p id="resultMessage"></p>
-
-            <h3>คะแนนแต่ละด่าน</h3>
-            <div id="stageScores"></div>
-
-            <button id="restartButton"
-                    class="primary-button"
-                    onclick="restartGame()">
-                เล่นอีกครั้ง
-            </button>
-
-            <button class="secondary-button" onclick="showHome()">
-                กลับหน้าหลัก
-            </button>
-        </div>
-    </section>
-
-    <!-- Firebase SDK -->
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 
-    <!-- ไลบรารีสร้าง QR Code -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
 
-    <!-- ไฟล์ควบคุมเกม -->
+<body>
+
+    <div class="background-grid"></div>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <main class="app-container">
+
+        <!-- ================= HOME ================= -->
+        <section id="homeScreen" class="screen active">
+            <div class="home-layout">
+
+                <div class="home-content">
+                    <div class="brand-label">
+                        <span class="status-dot"></span>
+                        INTERACTIVE LEARNING GAME
+                    </div>
+
+                    <p class="eyebrow">WELCOME TO THE DIGITAL WORLD</p>
+
+                    <h1 class="main-title">
+                        MICRO
+                        <span>QUEST</span>
+                    </h1>
+
+                    <h2 class="home-subtitle">
+                        ผจญภัยโลกไมโครคอนโทรลเลอร์
+                    </h2>
+
+                    <p class="home-description">
+                        เปิดประสบการณ์การเรียนรู้ไมโครคอนโทรลเลอร์
+                        ผ่านภารกิจและความท้าทายทั้ง 4 ด่าน
+                        พร้อมทดสอบความรู้และสะสมคะแนนของคุณ
+                    </p>
+
+                    <div class="home-features">
+                        <div class="feature-item">
+                            <span class="feature-icon">01</span>
+                            <div>
+                                <strong>4 MISSIONS</strong>
+                                <small>ภารกิจการเรียนรู้</small>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <span class="feature-icon">20</span>
+                            <div>
+                                <strong>20 QUESTIONS</strong>
+                                <small>คำถามทั้งหมด</small>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <span class="feature-icon">15s</span>
+                            <div>
+                                <strong>TIME CHALLENGE</strong>
+                                <small>เวลาต่อข้อ</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="primary-button home-start-button"
+                        onclick="showRoleSelection()">
+                        เริ่มการผจญภัย
+                        <span class="button-arrow">→</span>
+                    </button>
+
+                    <p class="home-footer">
+                        LEARN · EXPLORE · CONNECT · CONTROL
+                    </p>
+                </div>
+
+                <div class="home-visual">
+                    <div class="visual-frame">
+                        <div class="visual-top-label">
+                            <span>HARDWARE LAB</span>
+                            <span class="live-indicator">● ONLINE</span>
+                        </div>
+
+                        <div class="arduino-image-wrap">
+                            <img
+                                src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=90"
+                                alt="แผงวงจรอิเล็กทรอนิกส์"
+                                class="hero-image">
+                        </div>
+
+                        <div class="visual-bottom">
+                            <div>
+                                <small>MAIN SYSTEM</small>
+                                <strong>MICROCONTROLLER</strong>
+                            </div>
+                            <div class="visual-chip">MCU</div>
+                        </div>
+                    </div>
+
+                    <div class="floating-data data-one">
+                        <span class="data-icon">⌁</span>
+                        <div>
+                            <small>SYSTEM STATUS</small>
+                            <strong>READY</strong>
+                        </div>
+                    </div>
+
+                    <div class="floating-data data-two">
+                        <span class="data-icon">⌘</span>
+                        <div>
+                            <small>MISSION</small>
+                            <strong>04 STAGES</strong>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ================= ROLE ================= -->
+        <section id="roleScreen" class="screen">
+            <div class="page-heading">
+                <div class="brand-label">MICRO QUEST / ACCESS</div>
+                <p class="eyebrow">SELECT YOUR ROLE</p>
+                <h2>เลือกบทบาทของคุณ</h2>
+                <p>เลือกรูปแบบการเข้าใช้งานเพื่อเริ่มกิจกรรม</p>
+            </div>
+
+            <div class="role-grid">
+
+                <button class="role-card"
+                    onclick="showTeacherSetup()">
+                    <div class="role-icon teacher-icon">♙</div>
+                    <span class="role-tag">CONTROL CENTER</span>
+                    <h3>ครูผู้ควบคุม</h3>
+                    <p>สร้างห้องเกม แสดง QR Code และเริ่มกิจกรรม</p>
+                    <span class="role-action">เข้าสู่ระบบครู →</span>
+                </button>
+
+                <button class="role-card"
+                    onclick="showStudentJoin()">
+                    <div class="role-icon student-icon">⌁</div>
+                    <span class="role-tag">PLAYER ACCESS</span>
+                    <h3>นักเรียน</h3>
+                    <p>เข้าร่วมห้องเกมผ่านรหัสห้องหรือ QR Code</p>
+                    <span class="role-action">เข้าสู่เกม →</span>
+                </button>
+
+            </div>
+
+            <button class="back-button" onclick="showHome()">← กลับหน้าหลัก</button>
+        </section>
+
+
+        <!-- ================= TEACHER SETUP ================= -->
+        <section id="teacherSetupScreen" class="screen">
+            <div class="page-heading">
+                <div class="brand-label">TEACHER CONTROL PANEL</div>
+                <p class="eyebrow">CREATE GAME ROOM</p>
+                <h2>สร้างห้องเกม</h2>
+                <p>สร้างห้องเพื่อให้นักเรียนเข้าร่วมกิจกรรมผ่าน QR Code</p>
+            </div>
+
+            <div class="content-card setup-card">
+                <div class="card-heading">
+                    <span class="section-number">01</span>
+                    <div>
+                        <h3>ข้อมูลผู้ควบคุมเกม</h3>
+                        <p>กรอกชื่อก่อนสร้างห้องเกม</p>
+                    </div>
+                </div>
+
+                <label for="teacherName">ชื่อครูผู้ควบคุม</label>
+                <input
+                    type="text"
+                    id="teacherName"
+                    placeholder="กรอกชื่อครูผู้ควบคุม">
+
+                <button class="primary-button full-button"
+                    onclick="createRoom()">
+                    + สร้างห้องเกม
+                </button>
+
+                <div id="teacherRoomInfo" style="display:none;">
+
+                    <div class="divider"></div>
+
+                    <div id="roomCodeDisplay"></div>
+
+                    <div id="qrContainer" class="qr-panel" style="display:none;">
+                        <h3>SCAN TO JOIN</h3>
+                        <p>ให้นักเรียนสแกน QR Code เพื่อเข้าร่วมห้อง</p>
+
+                        <div id="qrCode"></div>
+
+                        <p class="qr-note">
+                            สแกนด้วยกล้องโทรศัพท์มือถือ
+                        </p>
+                    </div>
+
+                    <div class="room-status-panel">
+                        <span class="status-dot"></span>
+                        <span id="roomStatus">กำลังรอนักเรียนเข้าร่วม...</span>
+                    </div>
+
+                    <div class="student-panel">
+                        <div class="student-panel-heading">
+                            <h3>รายชื่อนักเรียน</h3>
+                            <span class="live-badge">LIVE</span>
+                        </div>
+
+                        <div id="teacherStudentList">
+                            <p>ยังไม่มีนักเรียนเข้าร่วม</p>
+                        </div>
+                    </div>
+
+                    <button class="primary-button full-button"
+                        onclick="startMultiplayerGame()">
+                        ▶ เริ่มกิจกรรม
+                    </button>
+                </div>
+            </div>
+
+            <button class="back-button" onclick="showRoleSelection()">← กลับ</button>
+        </section>
+
+
+        <!-- ================= STUDENT JOIN ================= -->
+        <section id="studentJoinScreen" class="screen">
+            <div class="page-heading">
+                <div class="brand-label">PLAYER ACCESS</div>
+                <p class="eyebrow">JOIN THE MISSION</p>
+                <h2>เข้าร่วมห้องเกม</h2>
+                <p>กรอกข้อมูลเพื่อเข้าสู่กิจกรรม MICRO QUEST</p>
+            </div>
+
+            <div class="content-card setup-card">
+                <div class="card-heading">
+                    <span class="section-number">02</span>
+                    <div>
+                        <h3>ข้อมูลผู้เล่น</h3>
+                        <p>กรอกข้อมูลให้ครบถ้วน</p>
+                    </div>
+                </div>
+
+                <label for="studentRoomCode">รหัสห้องเกม</label>
+                <input
+                    type="text"
+                    id="studentRoomCode"
+                    placeholder="รหัสห้อง 6 หลัก"
+                    maxlength="6">
+
+                <label for="studentName">ชื่อ - นามสกุล</label>
+                <input
+                    type="text"
+                    id="studentName"
+                    placeholder="กรอกชื่อและนามสกุล">
+
+                <label for="studentTeam">เลือกทีม</label>
+                <select id="studentTeam">
+                    <option value="">-- เลือกทีม --</option>
+                    <option value="1">ทีม 1</option>
+                    <option value="2">ทีม 2</option>
+                    <option value="3">ทีม 3</option>
+                    <option value="4">ทีม 4</option>
+                </select>
+
+                <button class="primary-button full-button"
+                    onclick="joinRoom()">
+                    เข้าร่วมเกม →
+                </button>
+            </div>
+
+            <button class="back-button" onclick="showRoleSelection()">← กลับ</button>
+        </section>
+
+
+        <!-- ================= STUDENT WAITING ================= -->
+        <section id="studentWaitingScreen" class="screen">
+            <div class="content-card waiting-card">
+                <div class="waiting-animation">
+                    <div class="waiting-ring"></div>
+                    <div class="waiting-core">MCU</div>
+                </div>
+
+                <p class="eyebrow">MISSION PREPARATION</p>
+                <h2>เตรียมพร้อมเข้าสู่ภารกิจ</h2>
+
+                <p id="studentWaitingStatus">
+                    กำลังรอครูผู้ควบคุมเริ่มเกม...
+                </p>
+
+                <div class="waiting-progress">
+                    <span></span>
+                </div>
+
+                <p class="waiting-note">
+                    กรุณารอสักครู่ เมื่อครูเริ่มเกมระบบจะพาเข้าสู่บทเรียนโดยอัตโนมัติ
+                </p>
+            </div>
+        </section>
+
+
+        <!-- ================= LESSON ================= -->
+        <section id="learningScreen" class="screen">
+            <div class="page-heading">
+                <div class="brand-label">KNOWLEDGE CENTER</div>
+                <p class="eyebrow">LEARN BEFORE YOU PLAY</p>
+                <h2>ศูนย์การเรียนรู้</h2>
+                <p>ศึกษาความรู้พื้นฐานก่อนเริ่มทำภารกิจทั้ง 4 ด่าน</p>
+            </div>
+
+            <div class="lesson-hero">
+                <div class="lesson-hero-text">
+                    <span class="role-tag">LEARNING MODULE</span>
+                    <h3>MICROCONTROLLER<br>FUNDAMENTALS</h3>
+                    <p>เรียนรู้หลักการทำงานและการประยุกต์ใช้งานไมโครคอนโทรลเลอร์</p>
+                </div>
+
+                <div class="lesson-hero-visual">
+                    <img
+                        src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=85"
+                        alt="อุปกรณ์อิเล็กทรอนิกส์และการเรียนรู้ด้านเทคโนโลยี">
+                </div>
+            </div>
+
+            <div id="lessonContent"></div>
+
+            <div class="content-card audio-card">
+                <div class="card-heading">
+                    <span class="section-number">AUDIO</span>
+                    <div>
+                        <h3>เสียงประกอบบทเรียน</h3>
+                        <p>ฟังเสียงเพื่อทบทวนเนื้อหา</p>
+                    </div>
+                </div>
+
+                <audio id="lessonAudio" controls preload="metadata">
+                    <source src="lesson1.mp3" type="audio/mpeg">
+                    เบราว์เซอร์ของคุณไม่รองรับเครื่องเล่นเสียง
+                </audio>
+
+                <div class="audio-actions">
+                    <button class="secondary-button" onclick="playLessonAudio()">
+                        ▶ เล่นเสียง
+                    </button>
+
+                    <button class="secondary-button" onclick="stopLessonAudio()">
+                        ■ หยุดเสียง
+                    </button>
+                </div>
+            </div>
+
+            <button class="primary-button full-button"
+                onclick="showStages()">
+                เข้าใจบทเรียนแล้ว เลือกภารกิจ →
+            </button>
+        </section>
+
+
+        <!-- ================= STAGES ================= -->
+        <section id="stageScreen" class="screen">
+            <div class="page-heading">
+                <div class="brand-label">MISSION SELECT</div>
+                <p class="eyebrow">CHOOSE YOUR CHALLENGE</p>
+                <h2>เลือกภารกิจ</h2>
+                <p>เลือกด่านเพื่อทดสอบความรู้ด้านไมโครคอนโทรลเลอร์</p>
+            </div>
+
+            <div class="mission-overview">
+                <div>
+                    <small>TOTAL MISSIONS</small>
+                    <strong>04</strong>
+                </div>
+                <div>
+                    <small>QUESTIONS</small>
+                    <strong>20</strong>
+                </div>
+                <div>
+                    <small>MAX SCORE</small>
+                    <strong>20</strong>
+                </div>
+            </div>
+
+            <div id="stageList" class="stage-grid"></div>
+
+            <button class="back-button" onclick="showScreen('learningScreen')">
+                ← กลับบทเรียน
+            </button>
+        </section>
+
+
+        <!-- ================= QUIZ ================= -->
+        <section id="quizScreen" class="screen">
+            <div class="quiz-topbar">
+                <div>
+                    <span class="eyebrow">CURRENT MISSION</span>
+                    <h2 id="stageName">MISSION</h2>
+                </div>
+
+                <div class="quiz-score-box">
+                    <small>YOUR SCORE</small>
+                    <strong id="score">0</strong>
+                </div>
+            </div>
+
+            <div class="quiz-hud">
+                <div class="hud-item">
+                    <small>QUESTION</small>
+                    <strong id="questionNumber">1/5</strong>
+                </div>
+
+                <div class="hud-item timer-hud">
+                    <small>TIME LEFT</small>
+                    <strong><span id="timer">15</span> SEC</strong>
+                </div>
+            </div>
+
+            <div class="timer-track">
+                <div id="timerBar"></div>
+            </div>
+
+            <div class="content-card question-card">
+                <span class="question-label">MISSION QUESTION</span>
+
+                <h3 id="questionText">
+                    คำถามจะแสดงที่นี่
+                </h3>
+
+                <div id="answerList" class="answer-grid"></div>
+
+                <div id="feedback"></div>
+            </div>
+        </section>
+
+
+        <!-- ================= STAGE RESULT ================= -->
+        <section id="stageResultScreen" class="screen">
+            <div class="result-hero">
+                <div class="result-emblem">★</div>
+                <p class="eyebrow">MISSION COMPLETED</p>
+                <h2>สรุปผลภารกิจ</h2>
+                <p>คุณทำภารกิจในด่านนี้เสร็จเรียบร้อยแล้ว</p>
+            </div>
+
+            <div class="content-card result-card">
+                <div id="stageResult"></div>
+            </div>
+        </section>
+
+
+        <!-- ================= FINAL RESULT ================= -->
+        <section id="resultScreen" class="screen">
+            <div class="result-hero">
+                <div class="result-emblem final-emblem">🏆</div>
+                <p class="eyebrow">ALL MISSIONS COMPLETED</p>
+                <h2>ภารกิจเสร็จสมบูรณ์</h2>
+                <p>ยินดีด้วย! คุณได้ผ่านการผจญภัย MICRO QUEST แล้ว</p>
+            </div>
+
+            <div class="content-card final-score-card">
+                <span class="eyebrow">YOUR FINAL SCORE</span>
+                <div id="finalScore" class="final-score">0 / 20 คะแนน</div>
+                <p id="resultMessage"></p>
+            </div>
+
+            <div class="content-card">
+                <div class="card-heading">
+                    <span class="section-number">RESULT</span>
+                    <div>
+                        <h3>คะแนนแยกตามภารกิจ</h3>
+                        <p>ผลคะแนนจากภารกิจทั้ง 4 ด่าน</p>
+                    </div>
+                </div>
+
+                <div id="stageScores"></div>
+            </div>
+
+            <div class="final-actions">
+                <button id="restartButton"
+                    class="primary-button"
+                    onclick="restartGame()">
+                    ↻ เล่นอีกครั้ง
+                </button>
+
+                <button class="secondary-button"
+                    onclick="showHome()">
+                    กลับหน้าหลัก
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="app-footer">
+        <span>MICRO QUEST</span>
+        <span>INTERACTIVE MICROCONTROLLER LEARNING</span>
+    </footer>
+
     <script src="script.js"></script>
-
 </body>
 </html>
