@@ -1,3 +1,4 @@
+
 // ==========================================
 // MICRO QUEST
 // ผจญภัยโลกไมโครคอนโทรลเลอร์
@@ -6,7 +7,7 @@
 
 // ---------- 1. ตั้งค่า Firebase ----------
 const firebaseConfig = {
-    apiKey:  "AIzaSyAIYmJp5yzoR27emoJjPLmzwKy1iTrrRVY",
+    apiKey: "AIzaSyAIYmJp5yzoR27emoJjPLmzwKy1iTrrRV",
     authDomain: "micro-quest-84703.firebaseapp.com",
     databaseURL: "https://micro-quest-84703-default-rtdb.firebaseio.com",
     projectId: "micro-quest-84703",
@@ -29,15 +30,19 @@ let currentUser = null;
 let roomCode = "";
 let playerName = "";
 let playerTeam = "";
+
 let roomListener = null;
 let studentsListener = null;
 let timerInterval = null;
+
 let timeLeft = 15;
 let currentStage = 0;
 let currentQuestion = 0;
 let totalScore = 0;
+
 let stageScores = [0, 0, 0, 0];
 let stageCorrect = [0, 0, 0, 0];
+
 let answered = false;
 let gameStarted = false;
 let soundEnabled = true;
@@ -245,7 +250,12 @@ function showScreen(screenId) {
     });
 
     const target = document.getElementById(screenId);
-    if (target) target.classList.add("active");
+
+    if (target) {
+        target.classList.add("active");
+    } else {
+        console.error("ไม่พบหน้าจอ:", screenId);
+    }
 }
 
 function showHome() {
@@ -266,8 +276,11 @@ function showStudentJoin() {
     showScreen("studentJoinScreen");
 
     const roomFromURL = new URLSearchParams(window.location.search).get("room");
-    if (roomFromURL) {
-        document.getElementById("studentRoomCode").value = roomFromURL;
+    const roomInput = document.getElementById("studentRoomCode");
+
+    if (roomInput && roomFromURL) {
+        roomInput.value = roomFromURL;
+        roomInput.readOnly = true;
     }
 }
 
@@ -280,20 +293,21 @@ async function ensureLogin() {
 
     const result = await auth.signInAnonymously();
     currentUser = result.user;
+
     return currentUser;
 }
 
 // ---------- 6. ครูสร้างห้อง ----------
 async function createRoom() {
+    const createButton = document.querySelector(
+        '#teacherSetupScreen button[onclick="createRoom()"]'
+    );
+
     try {
         await ensureLogin();
 
         const teacherInput = document.getElementById("teacherName");
         const teacherName = teacherInput.value.trim() || "ครูผู้ควบคุม";
-
-        const createButton = document.querySelector(
-            '#teacherSetupScreen button[onclick="createRoom()"]'
-        );
 
         if (createButton) {
             createButton.disabled = true;
@@ -319,6 +333,7 @@ async function createRoom() {
         }
 
         roomCode = newCode;
+        gameStarted = false;
 
         await database.ref("rooms/" + roomCode).set({
             roomCode: roomCode,
@@ -331,6 +346,7 @@ async function createRoom() {
 
         document.getElementById("teacherRoomInfo").style.display = "block";
         document.getElementById("qrContainer").style.display = "block";
+
         document.getElementById("roomCodeDisplay").innerHTML =
             `<h2>รหัสห้องเกม</h2><div class="room-code">${roomCode}</div>`;
 
@@ -347,10 +363,6 @@ async function createRoom() {
     } catch (error) {
         alert("สร้างห้องไม่สำเร็จ: " + error.message);
 
-        const createButton = document.querySelector(
-            '#teacherSetupScreen button[onclick="createRoom()"]'
-        );
-
         if (createButton) {
             createButton.disabled = false;
             createButton.textContent = "สร้างห้องเกม";
@@ -358,10 +370,12 @@ async function createRoom() {
     }
 }
 
-
 // ---------- 7. สร้าง QR Code ----------
 function createQRCode() {
     const qrElement = document.getElementById("qrCode");
+
+    if (!qrElement) return;
+
     qrElement.innerHTML = "";
 
     if (typeof QRCode === "undefined") {
@@ -370,6 +384,7 @@ function createQRCode() {
     }
 
     const joinURL = new URL(window.location.href);
+
     joinURL.search = "";
     joinURL.searchParams.set("room", roomCode);
 
@@ -381,18 +396,21 @@ function createQRCode() {
     });
 }
 
-
 // ---------- 8. ครูติดตามรายชื่อนักเรียน ----------
 function listenToStudents() {
-    if (studentsListener) {
-        database.ref("rooms/" + roomCode + "/students")
-            .off("value", studentsListener);
-    }
+    if (!roomCode) return;
 
     const studentRef = database.ref("rooms/" + roomCode + "/students");
 
+    if (studentsListener) {
+        studentRef.off("value", studentsListener);
+    }
+
     studentsListener = snapshot => {
         const listElement = document.getElementById("teacherStudentList");
+
+        if (!listElement) return;
+
         const students = snapshot.val() || {};
         const studentEntries = Object.entries(students);
 
@@ -409,8 +427,12 @@ function listenToStudents() {
             `).join("");
         }
 
-        document.getElementById("roomStatus").textContent =
-            `มีนักเรียนเข้าร่วม ${studentEntries.length} คน`;
+        const roomStatusElement = document.getElementById("roomStatus");
+
+        if (roomStatusElement) {
+            roomStatusElement.textContent =
+                `มีนักเรียนเข้าร่วม ${studentEntries.length} คน`;
+        }
     };
 
     studentRef.on("value", studentsListener);
@@ -421,12 +443,16 @@ async function joinRoom() {
     try {
         await ensureLogin();
 
-        const code = document.getElementById("studentRoomCode").value.trim();
-        const name = document.getElementById("studentName").value.trim();
-        const team = document.getElementById("studentTeam").value;
+        const roomInput = document.getElementById("studentRoomCode");
+        const nameInput = document.getElementById("studentName");
+        const teamInput = document.getElementById("studentTeam");
+
+        const code = roomInput.value.trim();
+        const name = nameInput.value.trim();
+        const team = teamInput.value;
 
         if (!/^\d{6}$/.test(code)) {
-            alert("กรุณากรอกรหัสห้องเป็นตัวเลข 6 หลัก");
+            alert("ไม่พบรหัสห้อง กรุณาสแกน QR Code ใหม่");
             return;
         }
 
@@ -443,7 +469,7 @@ async function joinRoom() {
         const roomSnapshot = await database.ref("rooms/" + code).once("value");
 
         if (!roomSnapshot.exists()) {
-            alert("ไม่พบห้องเกมนี้ กรุณาตรวจสอบรหัสห้อง");
+            alert("ไม่พบห้องเกมนี้ กรุณาตรวจสอบ QR Code");
             return;
         }
 
@@ -486,25 +512,31 @@ async function joinRoom() {
 
 // ---------- 10. รอครูเริ่มเกม ----------
 function listenForGameStart() {
-    if (roomListener) {
-        database.ref("rooms/" + roomCode + "/status").off("value", roomListener);
-    }
+    if (!roomCode) return;
 
     const statusRef = database.ref("rooms/" + roomCode + "/status");
+
+    if (roomListener) {
+        statusRef.off("value", roomListener);
+    }
 
     roomListener = snapshot => {
         const status = snapshot.val();
 
         if (status === "started" && !gameStarted) {
             gameStarted = true;
+
             resetGame();
             loadLesson();
             showScreen("learningScreen");
         }
 
         if (status === "finished") {
-            document.getElementById("studentWaitingStatus").textContent =
-                "ครูผู้ควบคุมจบกิจกรรมแล้ว";
+            const waitingStatus = document.getElementById("studentWaitingStatus");
+
+            if (waitingStatus) {
+                waitingStatus.textContent = "ครูผู้ควบคุมจบกิจกรรมแล้ว";
+            }
         }
     };
 
@@ -526,14 +558,18 @@ async function startMultiplayerGame() {
             return;
         }
 
+        const roomData = snapshot.val();
+
+        if (roomData.status !== "waiting") {
+            alert("ห้องนี้เริ่มเกมไปแล้ว");
+            return;
+        }
+
         const students = snapshot.child("students").val() || {};
 
         if (Object.keys(students).length === 0) {
-            const confirmStart = confirm(
-                "ยังไม่มีนักเรียนเข้าร่วม ต้องการเริ่มเกมหรือไม่?"
-            );
-
-            if (!confirmStart) return;
+            alert("ยังไม่มีนักเรียนเข้าร่วม กรุณารอให้นักเรียนสแกน QR Code ก่อน");
+            return;
         }
 
         await database.ref("rooms/" + roomCode).update({
@@ -541,9 +577,10 @@ async function startMultiplayerGame() {
             startedAt: firebase.database.ServerValue.TIMESTAMP
         });
 
-        document.getElementById("roomStatus").textContent = "เริ่มเกมแล้ว";
+        document.getElementById("roomStatus").textContent =
+            "เริ่มเกมแล้ว นักเรียนสามารถเข้าสู่บทเรียนได้";
 
-        alert("ส่งสัญญาณเริ่มเกมเรียบร้อยแล้ว");
+        alert("เริ่มเกมเรียบร้อยแล้ว");
 
     } catch (error) {
         alert("เริ่มเกมไม่สำเร็จ: " + error.message);
@@ -554,7 +591,9 @@ async function startMultiplayerGame() {
 function loadLesson() {
     const lessonElement = document.getElementById("lessonContent");
 
-    lessonElement.innerHTML = stages.map((stage, index) => `
+    if (!lessonElement) return;
+
+    lessonElement.innerHTML = stages.map(stage => `
         <div class="lesson-section">
             <h3>${stage.name}</h3>
             ${stage.lesson}
@@ -564,6 +603,12 @@ function loadLesson() {
 
 function playLessonAudio() {
     const audio = document.getElementById("lessonAudio");
+
+    if (!audio) {
+        alert("ไม่พบไฟล์เสียงบทเรียน");
+        return;
+    }
+
     audio.play().catch(() => {
         alert("ไม่สามารถเล่นเสียงได้ กรุณาตรวจสอบไฟล์ audio/lesson1.mp3");
     });
@@ -571,6 +616,9 @@ function playLessonAudio() {
 
 function stopLessonAudio() {
     const audio = document.getElementById("lessonAudio");
+
+    if (!audio) return;
+
     audio.pause();
     audio.currentTime = 0;
 }
@@ -578,6 +626,8 @@ function stopLessonAudio() {
 // ---------- 13. เลือกด่าน ----------
 function showStages() {
     const stageList = document.getElementById("stageList");
+
+    if (!stageList) return;
 
     stageList.innerHTML = stages.map((stage, index) => `
         <button class="primary-button stage-button"
@@ -597,6 +647,7 @@ function startStage(stageIndex) {
 
     currentStage = stageIndex;
     currentQuestion = 0;
+
     stageScores[currentStage] = 0;
     stageCorrect[currentStage] = 0;
 
@@ -611,12 +662,16 @@ function showQuestion() {
     const stage = stages[currentStage];
     const question = stage.questions[currentQuestion];
 
+    if (!question) return;
+
     answered = false;
     timeLeft = QUESTION_TIME;
 
     document.getElementById("stageName").textContent = stage.name;
+
     document.getElementById("questionNumber").textContent =
         `${currentQuestion + 1}/${QUESTIONS_PER_STAGE}`;
+
     document.getElementById("score").textContent = totalScore;
     document.getElementById("questionText").textContent = question.q;
     document.getElementById("feedback").innerHTML = "";
@@ -626,9 +681,11 @@ function showQuestion() {
 
     question.a.forEach((answer, index) => {
         const button = document.createElement("button");
+
         button.className = "answer-button";
         button.textContent = `${String.fromCharCode(65 + index)}. ${answer}`;
         button.onclick = () => checkAnswer(index);
+
         answerList.appendChild(button);
     });
 
@@ -638,12 +695,16 @@ function showQuestion() {
 
 // ---------- 16. ระบบจับเวลา ----------
 function startTimer() {
+    clearInterval(timerInterval);
+
     timerInterval = setInterval(() => {
         timeLeft--;
+
         updateTimerDisplay();
 
         if (timeLeft <= 0) {
             clearInterval(timerInterval);
+
             if (!answered) {
                 checkAnswer(-1);
             }
@@ -652,10 +713,17 @@ function startTimer() {
 }
 
 function updateTimerDisplay() {
-    document.getElementById("timer").textContent = timeLeft;
-
+    const timerElement = document.getElementById("timer");
     const timerBar = document.getElementById("timerBar");
-    timerBar.style.width = `${(timeLeft / QUESTION_TIME) * 100}%`;
+
+    if (timerElement) {
+        timerElement.textContent = timeLeft;
+    }
+
+    if (timerBar) {
+        timerBar.style.width =
+            `${Math.max(0, (timeLeft / QUESTION_TIME) * 100)}%`;
+    }
 }
 
 // ---------- 17. ตรวจคำตอบ ----------
@@ -683,6 +751,7 @@ function checkAnswer(selectedIndex) {
 
     if (selectedIndex === question.correct) {
         earnedPoints = Math.max(1, timeLeft);
+
         totalScore += earnedPoints;
         stageScores[currentStage] += earnedPoints;
         stageCorrect[currentStage]++;
@@ -696,6 +765,7 @@ function checkAnswer(selectedIndex) {
         `;
 
         playTone(660, 0.15);
+
     } else {
         feedback.innerHTML = `
             <div class="feedback-incorrect">
@@ -709,16 +779,20 @@ function checkAnswer(selectedIndex) {
     }
 
     document.getElementById("score").textContent = totalScore;
+
     saveStudentProgress();
 
     const nextButton = document.createElement("button");
+
     nextButton.className = "primary-button";
+
     nextButton.textContent =
         currentQuestion === QUESTIONS_PER_STAGE - 1
             ? "ดูผลคะแนนด่าน"
             : "ข้อต่อไป";
 
     nextButton.onclick = nextQuestion;
+
     feedback.appendChild(nextButton);
 }
 
@@ -769,8 +843,6 @@ function continueAfterStage() {
 function showFinalResult() {
     clearInterval(timerInterval);
 
-    const maxScore = TOTAL_STAGES * QUESTIONS_PER_STAGE * QUESTION_TIME;
-
     document.getElementById("finalScore").textContent =
         `${totalScore} คะแนน`;
 
@@ -791,7 +863,7 @@ function showFinalResult() {
     showScreen("resultScreen");
     saveStudentProgress(true);
 
-    if (roomCode && currentUser) {
+    if (roomCode && currentUser && currentRole === "student") {
         database.ref(`rooms/${roomCode}/students/${currentUser.uid}`)
             .update({
                 finished: true,
@@ -823,8 +895,10 @@ function resetGame() {
     totalScore = 0;
     currentStage = 0;
     currentQuestion = 0;
+
     stageScores = [0, 0, 0, 0];
     stageCorrect = [0, 0, 0, 0];
+
     timeLeft = QUESTION_TIME;
     answered = false;
 }
@@ -866,6 +940,7 @@ function playTone(frequency, duration) {
         oscillator.type = "sine";
 
         gain.gain.setValueAtTime(0.12, audioContext.currentTime);
+
         gain.gain.exponentialRampToValueAtTime(
             0.001,
             audioContext.currentTime + duration
@@ -878,6 +953,7 @@ function playTone(frequency, duration) {
         oscillator.stop(audioContext.currentTime + duration);
 
         oscillator.onended = () => audioContext.close();
+
     } catch (error) {
         console.warn("ไม่สามารถเล่นเสียงประกอบได้", error);
     }
@@ -885,12 +961,14 @@ function playTone(frequency, duration) {
 
 function toggleSound() {
     soundEnabled = !soundEnabled;
+
     alert(soundEnabled ? "เปิดเสียงแล้ว" : "ปิดเสียงแล้ว");
 }
 
 // ---------- 26. กลับหน้าหลัก ----------
 function backToHome() {
     clearInterval(timerInterval);
+    stopLessonAudio();
     showHome();
 }
 
@@ -907,10 +985,24 @@ function escapeHTML(value) {
 
 // ---------- 28. เตรียมเกมเมื่อเปิดหน้าเว็บ ----------
 window.addEventListener("load", () => {
-    const roomFromURL = new URLSearchParams(window.location.search).get("room");
+    const roomFromURL =
+        new URLSearchParams(window.location.search).get("room");
 
     if (roomFromURL) {
-        document.getElementById("studentRoomCode").value = roomFromURL;
+        // นักเรียนสแกน QR Code เข้าหน้ากรอกข้อมูลโดยตรง
+        const roomInput = document.getElementById("studentRoomCode");
+
+        if (roomInput) {
+            roomInput.value = roomFromURL;
+            roomInput.readOnly = true;
+        }
+
+        currentRole = "student";
+        showStudentJoin();
+
+    } else {
+        // ครูเปิดเว็บไซต์ตามปกติ
+        showHome();
     }
 
     // ตรวจสอบการเชื่อมต่อ Firebase
