@@ -7,13 +7,14 @@
 // ==========================================
 
 const firebaseConfig = {
-    apiKey: "AIzaSyD-REDACTED",
+    apiKey: "AIzaSyAIYmJp5yzoR27emoJjPLmzwKy1iTrrRVY",
     authDomain: "micro-quest-84703.firebaseapp.com",
-    databaseURL: "https://micro-quest-84703-default-rtdb.asia-southeast1.firebasedatabase.app",
+    databaseURL: "https://micro-quest-84703-default-rtdb.firebaseio.com",
     projectId: "micro-quest-84703",
     storageBucket: "micro-quest-84703.firebasestorage.app",
-    messagingSenderId: "000000000000",
-    appId: "1:000000000000:web:0000000000000000000000"
+    messagingSenderId: "454213694285",
+    appId: "1:454213694285:web:3627589fe932b2c8aa3d04",
+    measurementId: "G-2QX03FHE4J"
 };
 
 const QUESTION_TIME = 15;
